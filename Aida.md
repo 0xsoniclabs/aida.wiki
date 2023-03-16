@@ -1,0 +1,8 @@
+Aida is a testing infrastructure for Fantom's blockchain. The main purpose of Aida is to provide a testing fixture for new block-processing components. The block-processing components include the StateDB (a database containing balances, nonce, code, and storage key-value pairs of accounts), the virtual machine, and the block-processing that evolves the state from one block/transaction to the next. 
+
+Aida consists of a set of tools. There are tools that are responsible building the testDB - a database containing real-world blocks from the test- and main-net running the tests. Other tools are responsible testing the components for block processing. 
+
+Here is the list of tools: 
+ - aida-trace
+ - aida-runvm
+ - aida-archiverun
