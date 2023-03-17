@@ -3,7 +3,7 @@ Aida is a testing infrastructure for Fantom's blockchain. The main purpose of Ai
 ![Aida Infrastructure](https://user-images.githubusercontent.com/14209113/225776545-9da90250-e79a-41e4-9de1-8430f989eb72.png)
 
 The testing is performed with various tools and data sets. In the centre of testing is the SubstateDB, which contains 
-minimal information about the world-state for executing isolated transactions. A substate is the fragment of the world-state needed for executing a transaction (a subset of storage key/value pairs, only contract information of the involved accounts, etc.). We record in the SubstateDB the substate before and after a transaction. 
+minimal information about the world-state for executing isolated transactions. A substate is the fragment of the world-state needed for executing a transaction (a subset of storage key/value pairs, only contract information of the involved accounts, etc.). We record in the SubstateDB the substate before and after a transaction. The substate-recorder is a specialized opera-client that records as a side-effect of an event import, the SubstateDB.
 
 We have built a variety of profiling/testing tools based on substate. However, the substate tools are insufficient to check the evolution of the whole state. Hence, we have built tools that can do this.
  
