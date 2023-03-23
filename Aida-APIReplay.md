@@ -1,0 +1,11 @@
+### API Replay
+
+#### Run
+`--archive --archive-variant leveldb --api-recording path/to/api-recording --db-impl carmen --db-src-dir path/to/statedb/with/archive --db-variant cpp-file   8999000 9000000` executes recorded requests into StateDB and compares its results with results recorded on *https://rpcapi.fantom.network/.* Every returned result that does not match the recorded result will be logged with appropriate information about the request.
+#### Options
+* `--archive` to express we need archive.
+* `--archive-variant` selects between different archive implementation variants.
+* `--api-recording` path to file with recordings.
+* `--db-impl` selects between different StateDB implementations.
+* `--db-src-dir` path to StateDB with archive.
+* `--db-variant` selects between different StateDB implementation variants.
