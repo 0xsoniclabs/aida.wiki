@@ -13,6 +13,6 @@
 * `--db-variant` selects between different StateDB implementation variants.
 * `--log` log level.
 * `--substatedir` path to Substate.
-* `--verbose` show what executed request params. _Solely for debugging purpose._
+* `--verbose` logs every executed request params. _Solely for debugging purpose._
 * `--workers` number of workers.
 
