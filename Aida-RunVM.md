@@ -22,8 +22,9 @@ A tool for simulating a block processing with an experimental StateDB and/or vir
     * Testnet substate
 
 ## Run
-
-`./build/aida-runvm --aida-db path/to/aida-db --db-impl <geth/carmen/memory/flat> --vm-impl <geth, lfvm> <first block> <last block>`
+```
+./build/aida-runvm --aida-db path/to/aida-db --db-impl <geth/carmen/memory/flat> --vm-impl <geth, lfvm> <first block> <last block>
+```
 This command performs block processing of the specified block range (inclusive). The initial StateDB is primed using substate from `--aida-db`. During block processing, a transaction calls a virtual machine which issues a series of StateDB operations to a selected storage system.
 
 **Options**
