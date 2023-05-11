@@ -19,17 +19,20 @@ As off right now, these are the supported methods for both `eth` and `ftm` names
 `--archive --archive-variant leveldb --api-recording path/to/api-recording --db-impl carmen --db-src-dir path/to/statedb/with/archive --db-variant cpp-file --substatedir path/to/substate 8999000 9000000` executes recorded requests into StateDB with block range between **8999000-9000000** and compares its results with recorded responses. \
 **Requests need to be in block range of given StateDB otherwise they will not be executed.**
 #### Options
-* `--archive` to express we need archive
-* `--archive-variant` select between different archive implementation variants
+
+* `--aida-db` set substate, updateset and deleted accounts directory
 * `--api-recording` path to file with recordings
 * `--chainid` choose chain id
 * `--continue-on-failure` does not stop the program when results do not match.
-* `--db-impl` select between different StateDB implementations
-* `--db-src-dir` path to StateDB with archive
+* `--db-src` path to StateDB with archive
 * `--db-variant` select between different StateDB implementation variants
+* `--db-logging` adds detailed logging of db
 * `--log` log level
 * `--substatedir` path to Substate
 * `--vm-impl` select VM implementation
 * `--workers` number of workers
-* `--aida-db` set substate, updateset and deleted accounts directory
+* `--trace`
+* `--trace`
+* `--trace`
+
 
