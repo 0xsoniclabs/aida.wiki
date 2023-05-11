@@ -5,6 +5,8 @@ It replays **RPC requests** into the **StateDB** and compares the result with re
 
 Substate is necessary for extracting timestamp of block in order to start EVM correctly.
 
+ShadowDb can be used with API-Replay - see [ShadowDb documentation](https://github.com/Fantom-foundation/Aida/wiki/ShadowDb) for more details
+
 As off right now, these are the supported methods for both `eth` and `ftm` namespaces:
 1. getBalance
 2. getTransactionCount
