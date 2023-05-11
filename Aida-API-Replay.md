@@ -22,11 +22,12 @@ As off right now, these are the supported methods for both `eth` and `ftm` names
 
 * `--aida-db` set substate, updateset and deleted accounts directory
 * `--api-recording` path to file with recordings
+* `--shadow-db` enable shadowDb 
 * `--chainid` choose chain id
 * `--continue-on-failure` does not stop the program when results do not match.
 * `--db-src` path to StateDB with archive
 * `--db-variant` select between different StateDB implementation variants
-* `--db-logging` adds detailed logging of db
+* `--db-logging` add detailed logging of db
 * `--log` log level
 * `--substatedir` path to Substate
 * `--vm-impl` select VM implementation
