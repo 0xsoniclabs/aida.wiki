@@ -16,7 +16,7 @@ As off right now, these are the supported methods for both `eth` and `ftm` names
 
 
 #### Run
-`--archive --archive-variant leveldb --api-recording path/to/api-recording --db-impl carmen --db-src-dir path/to/statedb/with/archive --db-variant cpp-file --substatedir path/to/substate 8999000 9000000` executes recorded requests into StateDB with block range between **8999000-9000000** and compares its results with recorded responses. \
+`--api-recording path/to/api-recording--db-src path/to/statedb/with/archive --substatedir path/to/substate 8999000 9000000` executes recorded requests into StateDB with block range between **8999000-9000000** and compares its results with recorded responses. \
 **Requests need to be in block range of given StateDB otherwise they will not be executed.**
 #### Options
 
@@ -31,8 +31,8 @@ As off right now, these are the supported methods for both `eth` and `ftm` names
 * `--substatedir` path to Substate
 * `--vm-impl` select VM implementation
 * `--workers` number of workers
-* `--trace`
-* `--trace`
-* `--trace`
+* `--trace` enable tracing
+* `--trace-debug` enable debug output for tracing
+* `--trace-file` set storage trace's output directory
 
 
