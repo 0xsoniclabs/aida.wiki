@@ -39,7 +39,7 @@ GLOBAL:
     --substate-db           path to Substate
     --vm-impl               select VM implementation
     --workers               number of workers
-    --trace enable          tracing
+    --trace                 enable tracing
     --trace-debug           enable debug output for tracing
     --trace-file            set storage trace's output directory
 ```
