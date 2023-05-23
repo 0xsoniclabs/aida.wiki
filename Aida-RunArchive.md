@@ -1,18 +1,38 @@
 ## Run Archive
-`./build/aida-runarchive --substate-db path/to/substatedb --db-src path/to/statedb/with/archive 4564026 5000000`
+
+### Overview
+A tool for simulating opera block processing on real world historical data (mainnet/testnet)
+
+### Classification
+* System Under Test
+    * ArchiveDB
+    * Virtual machine
+* Functional Tests
+    * Substate: check per transaction the modified portion of world-state (ie. substate)
+* Data set (offline)
+    * Mainnet
+    * Testnet
+
+### Run
+```
+./build/aida-runarchive --substate-db path/to/substatedb --db-src path/to/statedb/with/archive 4564026 5000000
+```
 executes transactions from block 4,564,026 to 5,000,000 using the historic data in the provided archive. Each transaction loads the historic state of its block and executes the transaction on it in read-only mode.
 
 ![runarchive diagram](https://github.com/Fantom-foundation/Aida/assets/40288710/05032eb5-8d15-4251-ac80-7735fb20c0b2)
 
 
-### Options
-* `--cpu-profile` records a CPU profile for the replay to be inspected using `pprof`
-* `--chainid` sets the chain-id (useful if recording from testnet). Default: 250 (mainnet)`
-* `--aida-db` set substate, updateset and deleted accounts directory
-* `--db-src` sets the directory contains source state DB data
-* `--validate-tx` validate the effects of each transaction.
-* `--shadow-db` use this flag when using an existing ShadowDb
-* `--vm-impl` select between `geth` and `lfvm`. Default: `geth`
-* `--workers` sets the number of worker threads.
-* `--substate-db` sets directory containing substate database. Default: `./substate.fantom`
-* `--log` log level
+#### Options
+```
+GLOBAL:
+    --cpu-profile   records a CPU profile for the replay to be inspected using `pprof`
+    --chainid       sets the chain-id (useful if recording from testnet). Default: 250 (mainnet)`
+    --aida-db       set substate, updateset and deleted accounts directory
+    --db-src        sets the directory contains source state DB data
+    --validate-tx   validate the effects of each transaction.
+    --shadow-db use this flag when using an existing ShadowDb
+    --vm-impl       select between `geth` and `lfvm`. Default: `geth`
+    --workers       sets the number of worker threads.
+    --substate-db   sets directory containing substate database. Default: `./substate.fantom`
+    --log           log level
+```
