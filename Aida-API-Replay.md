@@ -18,20 +18,20 @@ As off right now, these are the supported methods for both `eth` and `ftm` names
 
 
 #### Run
-`--api-recording path/to/api-recording--db-src path/to/statedb/with/archive --substatedir path/to/substate 8999000 9000000` executes recorded requests into StateDB with block range between **8999000-9000000** and compares its results with recorded responses. \
+`--api-recording path/to/api-recording --db-src path/to/statedb/with/archive --substate-db path/to/substate 8999000 9000000` executes recorded requests into StateDB with block range between **8999000-9000000** and compares its results with recorded responses. \
 **Requests need to be in block range of given StateDB otherwise they will not be executed.**
 #### Options
 
 * `--aida-db` set substate, updateset and deleted accounts directory
 * `--api-recording` path to file with recordings
-* `--shadow-db` enable shadowDb 
+* `--shadow-db` enable shadowDb
 * `--chainid` choose chain id
 * `--continue-on-failure` does not stop the program when results do not match.
 * `--db-src` path to StateDB with archive
 * `--db-variant` select between different StateDB implementation variants
 * `--db-logging` add detailed logging of db
 * `--log` log level
-* `--substatedir` path to Substate
+* `--substate-db` path to Substate
 * `--vm-impl` select VM implementation
 * `--workers` number of workers
 * `--trace` enable tracing

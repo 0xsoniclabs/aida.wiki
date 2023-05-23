@@ -1,1 +1,78 @@
+## DB-Merger
 This tool merges various datasets to a single TestDB.
+
+### AutoGen Command
+Autogen generates aida-db patches and handles second opera for event generation. Generates event file, which is supplied into generate to create aida-db patch.
+
+#### Options
+
+* `--aida-db` set substate, updateset and deleted accounts directory
+* `--chainid` choose chain id
+* `--db` path to the database
+* `--compact` compact target database
+* `--genesis` does not stop the program when results do not match.
+* `--db-tmp` sets the temporary directory where to place DB data; uses system default if empty
+* `--cache` cache limit
+* `--datadir` opera datadir directory
+* `--output` output path
+* `--log` log level
+
+### Clone Command
+Creates clone of aida-db for desired block range
+
+#### Options
+
+* `--aida-db` set substate, updateset and deleted accounts directory
+* `--target-db` path to the target database
+* `--compact` compact target database
+* `--validate` enables validation
+* `--log` log level
+
+### Generate Command
+The db generate command requires events as an argument: `<events>`
+
+`<events>` are fed into the opera database (either existing or genesis needs to be specified), processing them generates updated aida-db.
+
+#### Options
+
+* `--aida-db` set substate, updateset and deleted accounts directory
+* `--db` path to the database
+* `--genesis` does not stop the program when results do not match.
+* `--keep-db` if set, statedb is not deleted after run
+* `--compact` compact target database
+* `--db-tmp` sets the temporary directory where to place DB data; uses system default if empty
+* `--chainid` choose chain id
+* `--cache` cache limit
+* `--log` log level
+
+### Merge Command
+Creates target aida-db by merging source databases from arguments: `<db1> [<db2> <db3> ...]`
+
+#### Options
+
+* `--aida-db` set substate, updateset and deleted accounts directory
+* `--delete-source-dbs` delete source databases while merging into one database
+* `--compact` compact target database
+* `--log` log level
+
+### Stats Command
+The stats command requires one argument: `<blockNunLast>` - the last block of aida-db.
+
+#### Available subcommands
+
+| command    | description                                        |
+|------------|----------------------------------------------------|
+| all        | List of all records in AidaDb                      |
+| del-acc    | Prints info about given deleted account in AidaDb. |
+
+#### Options
+
+##### all subcommand
+* `--aida-db` set substate, updateset and deleted accounts directory
+* `--account` wanted account
+* `--log` log level
+
+##### del-acc subcommand
+* `--aida-db` set substate, updateset and deleted accounts directory
+* `--detailed` prints detailed info with how many records is in each prefix
+* `--log` log level
