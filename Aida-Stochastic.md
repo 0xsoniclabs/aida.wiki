@@ -1,4 +1,4 @@
-## Stochastic tool
+## Stochastic tools
 ### Overview
 This is a stochastic tool for producing random workloads using Markovian Processes.
 
@@ -108,7 +108,7 @@ GLOBAL:
     --shadow-db             use this flag when using an existing ShadowDb
     --db-shadow-impl        select state DB implementation to shadow the prime DB implementation
     --db-shadow-variant     select a state DB variant to shadow the prime DB implementation
-    --log                   log level
+    --log                   level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 ```
 
 ### Visualize Command

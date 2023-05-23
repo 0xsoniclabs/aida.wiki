@@ -16,7 +16,7 @@ GLOBAL:
     --cache     cache limit
     --datadir   opera datadir directory
     --output    output path
-    --log       log level
+    --log       level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 ```
 
 ### Clone Command
@@ -29,7 +29,7 @@ GLOBAL:
     --target-db   path to the target database
     --compact     compact target database
     --validate    enables validation
-    --log         log level
+    --log         level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 ```
 
 ### Generate Command
@@ -48,7 +48,7 @@ GLOBAL:
     --db-tmp    sets the temporary directory where to place DB data; uses system default if empty
     --chainid   choose chain id
     --cache     cache limit
-    --log       log level
+    --log       level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 ```
 
 ### Merge Command
@@ -60,7 +60,7 @@ GLOBAL:
     --aida-db           set substate, updateset and deleted accounts directory
     --delete-source-d   delete source databases while merging into one database
     --compact           compact target database
-    --log               log level
+    --log               level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 ```
 
 ### Stats Command
@@ -68,20 +68,20 @@ The stats command requires one argument: `<blockNunLast>` - the last block of ai
 
 #### Available subcommands
 
-| command    | description                                        |
-|------------|----------------------------------------------------|
-| all        | List of all records in AidaDb                      |
-| del-acc    | Prints info about given deleted account in AidaDb. |
+| subcommand | description                                                                                                  |
+|------------|--------------------------------------------------------------------------------------------------------------|
+| all        | List of all records in AidaDb                                                                                |
+| del-acc    | Prints info about given deleted account in AidaDb. Requires arguments `<firstBlockNum>` and `<lastBlockNum>` |
 
 #### Options
 ```
 acc subcommand:
     --aida-db   set substate, updateset and deleted accounts directory
     --account   wanted account
-    --log       log level
+    --log       level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 
 del-acc subcommand:
     --aida-db   set substate, updateset and deleted accounts directory
     --detailed  prints detailed info with how many records is in each prefix
-    --log       log level
+    --log       level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 ```

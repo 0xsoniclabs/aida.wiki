@@ -19,9 +19,9 @@ As off right now, these are the supported methods for both `eth` and `ftm` names
 
 ### Run
 ```
---api-recording path/to/api-recording --db-src path/to/statedb/with/archive --substate-db path/to/substate 8999000 9000000
+./build/aida-apireplay --api-recording path/to/api-recording --db-src path/to/statedb/with/archive --substate-db path/to/substate <blockNumFirst> <blockNumLast>
 ```
-executes recorded requests into StateDB with block range between **8999000-9000000** and compares its results with recorded responses. \
+executes recorded requests into StateDB with block range between **blockNumFirst-blockNumLast** and compares its results with recorded responses. \
 **Requests need to be in block range of given StateDB otherwise they will not be executed.**
 
 #### Options
@@ -35,10 +35,10 @@ GLOBAL:
     --db-src                path to StateDB with archive
     --db-variant            select between different StateDB implementation variants
     --db-logging            add detailed logging of db
-    --log                   log level
+    --log                   level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
     --substate-db           path to Substate
     --vm-impl               select VM implementation
-    --workers               number of workers
+    --workers               number of worker threads that execute in parallel (default: 4)
     --trace                 enable tracing
     --trace-debug           enable debug output for tracing
     --trace-file            set storage trace's output directory

@@ -23,7 +23,7 @@ A tool for simulating a block processing with an experimental StateDB and/or vir
 
 ### Run
 ```
-./build/aida-runvm --aida-db path/to/aida-db --db-impl <geth/carmen/memory/flat> --vm-impl <geth, lfvm> <first block> <last block>
+./build/aida-runvm --aida-db path/to/aida-db --db-impl <geth/carmen/memory/flat> --vm-impl <geth, lfvm> <blockNumFirst> <blockNumLast>
 ```
 This command performs block processing of the specified block range (inclusive). The initial StateDB is primed using substate from `--aida-db`. During block processing, a transaction calls a virtual machine which issues a series of StateDB operations to a selected storage system.
 
@@ -66,5 +66,5 @@ GLOBAL:
     --validate                 enables validation (default: false)
     --workers value            number of worker threads that execute in parallel (default: 4)
     --erigonbatchsize value    batch size for the execution stage (default: "512M")
-    --log                      log level
+    --log                      level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 ```

@@ -26,13 +26,13 @@ executes transactions from block 4,564,026 to 5,000,000 using the historic data 
 ```
 GLOBAL:
     --cpu-profile   records a CPU profile for the replay to be inspected using `pprof`
-    --chainid       sets the chain-id (useful if recording from testnet). Default: 250 (mainnet)`
+    --chainid       sets the chain-id (useful if recording from testnet) (default: 250 (mainnet))
     --aida-db       set substate, updateset and deleted accounts directory
     --db-src        sets the directory contains source state DB data
-    --validate-tx   validate the effects of each transaction.
+    --validate-tx   validate the effects of each transaction
     --shadow-db use this flag when using an existing ShadowDb
-    --vm-impl       select between `geth` and `lfvm`. Default: `geth`
-    --workers       sets the number of worker threads.
-    --substate-db   sets directory containing substate database. Default: `./substate.fantom`
-    --log           log level
+    --vm-impl       select between `geth` and `lfvm` (default: "geth")
+    --workers       number of worker threads that execute in parallel (default: 4)
+    --substate-db   sets directory containing substate database (default: `./substate.fantom`)
+    --log           level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 ```
