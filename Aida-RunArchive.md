@@ -2,7 +2,8 @@
 `./build/aida-runarchive --substate-db path/to/substatedb --db-src path/to/statedb/with/archive 4564026 5000000`
 executes transactions from block 4,564,026 to 5,000,000 using the historic data in the provided archive. Each transaction loads the historic state of its block and executes the transaction on it in read-only mode.
 
-![runarchive diagram](https://github.com/Fantom-foundation/Aida/assets/40288710/5ebc5ee4-a7db-47dd-9d18-c2cd6028c1e3)
+![runarchive diagram](https://github.com/Fantom-foundation/Aida/assets/40288710/05032eb5-8d15-4251-ac80-7735fb20c0b2)
+
 
 ### Options
 * `--cpu-profile` records a CPU profile for the replay to be inspected using `pprof`
