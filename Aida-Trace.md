@@ -1,99 +1,184 @@
-Aida-Trace is a storage tracing tool that collects real-world storage traces 
+## Trace
+Trace cli tool provides storage trace recording and replaying functionality.
+
+### Overview
+Aida-Trace is a storage tracing tool that collects real-world storage traces
 from block processing on the main net and stores them in a compressed file format.
 
-A storage trace contains a sequence of storage operations with their contract 
-and storage addresses and storage values. With the sequence of operations, 
-the impact of block processing on the StateDB can be simulated in isolation without requiring 
+A storage trace contains a sequence of storage operations with their contract
+and storage addresses and storage values. With the sequence of operations,
+the impact of block processing on the StateDB can be simulated in isolation without requiring
 any other components but the StateDB itself.
-Storage operations include EVM operations to read/write the storage of an account, 
+Storage operations include EVM operations to read/write the storage of an account,
 balance operations, and snapshot operations to revert modifications, among many other operations.
-With a storage trace, a replay tool can test and profile a StateDB implementation 
-under real-world conditions in complete isolation. 
+With a storage trace, a replay tool can test and profile a StateDB implementation
+under real-world conditions in complete isolation.
 
-With Aida, we can check the functional correctness 
+With Aida, we can check the functional correctness
 of a StateDB design and implementation, and we can measure its performance.
-Aida consists of several tools, including the world-state manager creating 
+Aida consists of several tools, including the world-state manager creating
 initial world-states from the mainnet for a block, and trace that records
 and replays storage traces.
 
-## Trace CLI
-Trace cli tool provides storage trace recording and replaying functionality.
-**Build**
-`make trace` generates executable file ./build/trace
+### Classification
+* System Under Test
+    * StateDB
+* Configurable Functional Tests
+    * World-state: compare with generated world-state in last block
+    * Substate: check per transaction the modified portion of world-state (ie. substate)
+    * Check results of StateDB operations
+* Non-Functional Tests
+    * Memory-Consumption
+    * Disk-Space
+    * Runtime of operations
+* Data set (offline)
+    * Mainnet
+    * Testnet
+    * Stochastic traces
 
-`trace` cli has two sub-commands
+### Build
+`make aida-trace` generates executable file ./build/aida-trace
 
- - `record` records storage traces of specified block range
- - `replay` replays storage traces of specified block range
+`aida-trace` cli has four commands
 
+| command           | description                                                       |
+|-------------------|-------------------------------------------------------------------|
+| record            | Captures and records StateDB operations while processing blocks   |
+| replay            | Executes storage trace                                            |
+| replay-substate   | Executes storage trace using substates                            |
+| compare-log       | Compares storage debug log between record and replay              |
 
-### Trace Record
-**Run**
+### TraceRecord Command
+Captures and records StateDB operations while processing blocks
 
-`./build/aida-trace record 5000000 5100000`
-simulates transaction execution from block 5,000,000 to (and including) block 5,100,000 using [substate](github.com/Fantom-foundation/substate-cli). Storage operations executed during transaction processing are recorded into a compressed file format.
+TODO: picture
 
-**Options**
- - `--chainid` sets the chain-id (useful if recording from testnet). Default: 250 (mainnet)`
- - `--cpuprofile` records a CPU profile for the replay to be inspected using `pprof`
- - `--disable-progress` disable progress report. Default: `false`
- - `--substatedir` sets directory containing substate database. Default: `./substate.fantom`
- - `--trace-dir` sets trace file output directory. Default: `./`
- - `--trace-debug` print recorded operations. 
- - `--workers` sets the number of worker threads.
+```
+./build/aida-trace record --aida-db /path/to/aida_db --tracedir /path/to/output <blockNumFirst> <blockNumLast>
+```
+simulates transaction execution from block `<blockNumFirst>` to (and including) block `<blockNumLast>` using [substate](https://github.com/Fantom-foundation/Substate). Storage operations executed during transaction processing are recorded into a compressed file format.
 
-### Trace Replay
+#### Options
+```
+GLOBAL:
+    --update-buffer-size    buffer size for holding update set in MiB (default: 1<<64 - 1)
+    --cpu-profile           records a CPU profile for the replay to be inspected using `pprof`
+    --sync-period           defines the number of blocks per sync-period (default: 300)
+    --quiet                 disable progress report (default: false)
+    --chainid               ChainID for replayer (default: 250)
+    --trace-file            set storage trace's output directory
+    --trace-debug           enable debug output for tracing
+    --debug-from            sets the first block to print trace debug (default: 0)
+    --aida-db               set substate, updateset and deleted accounts directory
+    --workers               number of worker threads that execute in parallel (default: 4)
+    --substate-db           data directory for substate recorder/replayer
+    --log                   level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
+```
 
-**Run**
+### TraceReplay Command
+Executes storage trace
 
-`./build/aida-trace replay --worldstatedir path/to/world-state 5050000 5100000`
-reads the recorded traces and re-executes state operations from block 5,050,000 to 5,100,000. The tool initializes stateDB with accounts in the world state from option `--worldstatedir`. The storage operations are executed and update the stateDB sequentially in the order they were recorded.
+TODO: picture
 
-**Options**
+```
+./build/aida-trace replay --aida-db /path/to/aida-db --trace-file /path/to/trace_file <blockNumFirst> <blockNumLast>
+```
+reads the recorded traces and re-executes state operations from block `<blockNumFirst>` to `<blockNumLast>`. The tool initializes stateDB with accounts in the world state from option `--aida-db`. The storage operations are executed and update the stateDB sequentially in the order they were recorded.
 
- - `--cpuprofile` records a CPU profile for the replay to be inspected using `pprof`
- - `--db-impl` select between `memory`, `geth`, `carmen` and `flat`. Default: `geth`
- - `--db-variant` select between implementation specific sub-variants, e.g. `go-ldb` or `cpp-file`
- - `--db-logging` enables the logging of each StateDB operation
- - `--db-shadow-impl` if set, a shadow DB implementation of the given type is running in parallel to the primary StateDB
- - `--db-shadow-variant` the variant to be used for the shadow StateDB instance, if enabled
- - `--disable-progress` disable progress report. Default: `false`
- - `--prime-random` randomize order of accounts in StateDB priming.
- - `--prime-seed` set seed for randomizing priming.
- - `--prime-threshold` set number of accounts written to stateDB before applying pending state updates.
- - `--profile` records and displays summary information on operation performance
- - `--substatedir` sets directory containing substate database. Default: `./substate.fantom`
- - `--tracedir` sets trace file directory. Default: `./`
- - `--trace-debug` print replayed operations.
- - `--updatedir` sets directory containing update-set database.
- - `--validate` validate the state after replaying traces.
- - `--workers` sets the number of worker threads.
+#### Options
+```
+GLOBAL:
+    --carmen-schema         select the DB schema used by Carmen's current state DB (default: 0)
+    --chainid               ChainID for replayer (default: 250)
+    --cpu-profile           records a CPU profile for the replay to be inspected using `pprof`
+    --deletion-db           sets the directory containing deleted accounts database
+    --quiet                 disable progress report (default: false)
+    --sync-period           defines the number of blocks per sync-period (default: 300)
+    --keep-db               if set, statedb is not deleted after run
+    --memory-breakdown      enables printing of memory usage breakdown (default: false)
+    --memory-profile        enables memory allocation profiling
+    --random-seed           set random seed (default: -1)
+    --prime-threshold       set number of accounts written to stateDB before applying pending state updates (default: 0)
+    --profile               enables profiling (default: false)
+    --prime-random          randomize order of accounts in StateDB priming (default: false)
+    --skip-priming          if set, DB priming should be skipped; most useful with the 'memory' DB implementation (default: false)
+    --db-impl               select state DB implementation (default: "geth")
+    --db-variant            select a state DB variant
+    --db-src                sets the directory contains source state DB data
+    --db-tmp                sets the temporary directory where to place state DB data; uses system default if empty
+    --db-logging            enable logging of all DB operations (default: false)
+    --db-shadow-impl        select state DB implementation to shadow the prime DB implementation
+    --db-shadow-variant     select a state DB variant to shadow the prime DB implementation
+    --trace-file            set storage trace's output directory
+    --trace-debug           enable debug output for tracing
+    --debug-from            sets the first block to print trace debug (default: 0)
+    --update-db             set update-set database directory
+    --validate              enables validation (default: false)
+    --validate-ws           enables end-state validation (default: false)
+    --aida-db               set substate, updateset and deleted accounts directory
+    --workers               number of worker threads that execute in parallel (default: 4)
+    --substate-db           data directory for substate recorder/replayer
+    --log                   level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
+```
 
-### Trace Replay Substate
+### TraceReplaySubstate Command
+Executes storage trace using substates
 
-**Run**
+```
+./build/aida-trace replay --aida-db /path/to/aida-db --trace-file /path/to/trace_file <blockNumFirst> <blockNumLast>
+```
+reads the recorded traces and re-executes state operations from block `<blockNumFirst>` to `<blockNumLast>`. The storage operations are executed sequentially in the order they were recorded. The tool iterates through substates to construct a partial stateDB such that the replayed storage operations can simulate read/write with actual data.
 
-`./build/aida-trace replay-substate 5050000 5100000`
-reads the recorded traces and re-executes state operations from block 5,050,000 to 5,100,000. The storage operations are executed sequentially in the order they were recorded. The tool iterates through substates to construct a partial stateDB such that the replayed storage operations can simulate read/write with actual data.
+#### Options
+```
+GLOBAL:
+    --chainid               ChainID for replayer (default: 250)
+    --cpu-profile           records a CPU profile for the replay to be inspected using `pprof`
+    --quiet                 disable progress report (default: false)
+    --prime-random          randomize order of accounts in StateDB priming (default: false)
+    --random-seed           set random seed (default: -1)
+    --prime-threshold       set number of accounts written to stateDB before applying pending state updates (default: 0)
+    --profile               enables profiling (default: false)
+    --db-impl               select state DB implementation (default: "geth")
+    --db-variant            select a state DB variant
+    --db-logging            enable logging of all DB operations (default: false)
+    --db-shadow-impl        select state DB implementation to shadow the prime DB implementation
+    --db-shadow-variant     select a state DB variant to shadow the prime DB implementation
+    --sync-period           defines the number of blocks per sync-period (default: 300)
+    --trace-file            set storage trace's output directory
+    --trace-debug           enable debug output for tracing
+    --debug-from            sets the first block to print trace debug (default: 0)
+    --validate              enables validation (default: false)
+    --validate-ws           enables end-state validation (default: false)
+    --aida-db               set substate, updateset and deleted accounts directory
+    --workers               number of worker threads that execute in parallel (default: 4)
+    --substate-db           data directory for substate recorder/replayer
+    --log                   level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
+```
 
-**Options**
+### TraceCompareLog Command
+Compares storage debug log between record and replay
 
-- `--carmen-schema` selects between various DB schemas used by Carmen for its current state, `0` (=implementation defined), `1`, `2`, `3`, ...
- - `--cpuprofile` records a CPU profile for the replay to be inspected using `pprof`
- - `--db-impl` select between `memory`, `geth`, `carmen` and `flat`. Default: `geth`
- - `--db-variant` select between implementation specific sub-variants, e.g. `go-ldb` or `cpp-file`
- - `--db-tmp-dir` the directory to use for the temporary StateDB, uses system default if empty
- - `--db-logging` enables the logging of each StateDB operation
- - `--db-shadow-impl` if set, a shadow DB implementation of the given type is running in parallel to the primary StateDB
- - `--db-shadow-variant` the variant to be used for the shadow StateDB instance, if enabled
- - `--disable-progress` disable progress report. Default: `false`
- - `--prime-random` randomize order of accounts in StateDB priming.
- - `--prime-seed` set seed for randomizing priming.
- - `--prime-threshold` set number of accounts written to stateDB before applying pending state updates.
- - `--profile` records and displays summary information on operation performance
- - `--skip-priming` if set, priming will be skipped and no data will be preloaded in the stateDB
- - `--substatedir` sets directory containing substate database. Default: `./substate.fantom`
- - `--tracedir` sets trace file directory. Default: `./`
- - `--trace-debug` print replayed operations.
- - `--validate` validate the state after replaying traces.
- - `--workers` sets the number of worker threads.
+```
+./build/aida-trace compare-log --aida-db /path/to/aida-db --trace-file /path/to/trace_file <blockNumFirst> <blockNumLast>
+```
+The trace compare-log command requires two arguments:
+`<blockNumFirst> <blockNumLast>`
+
+`<blockNumFirst>` and `<blockNumLast>` are the first and
+last block of the inclusive range of blocks to replay storage traces.`,
+
+#### Options
+```
+GLOBAL:
+    --chainid               ChainID for replayer (default: 250)
+    --quiet                 disable progress report (default: false)
+    --db-impl               select state DB implementation (default: "geth")
+    --sync-period           defines the number of blocks per sync-period (default: 300)
+    --trace-file            set storage trace's output directory
+    --trace-debug           enable debug output for tracing
+    --aida-db               set substate, updateset and deleted accounts directory
+    --workers               number of worker threads that execute in parallel (default: 4)
+    --substate-db           data directory for substate recorder/replayer
+    --log                   level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
+```

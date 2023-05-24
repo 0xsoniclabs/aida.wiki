@@ -42,7 +42,7 @@ The db generate command requires events as an argument: `<events>`
 GLOBAL:
     --aida-db   set substate, updateset and deleted accounts directory
     --db        path to the database
-    --genesis   does not stop the program when results do not match.
+    --genesis   does not stop the program when results do not match
     --keep-db   if set, statedb is not deleted after run
     --compact   compact target database
     --db-tmp    sets the temporary directory where to place DB data; uses system default if empty
