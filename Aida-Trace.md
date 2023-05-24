@@ -51,7 +51,7 @@ and replays storage traces.
 ### TraceRecord Command
 Captures and records StateDB operations while processing blocks
 
-TODO: picture
+<img width="1529" alt="record" src="https://github.com/Fantom-foundation/Aida/assets/40288710/f8d01a54-ff1f-4c4a-a4ad-92b4daaa8a0f">
 
 ```
 ./build/aida-trace record --aida-db /path/to/aida_db --tracedir /path/to/output <blockNumFirst> <blockNumLast>
@@ -78,7 +78,7 @@ GLOBAL:
 ### TraceReplay Command
 Executes storage trace
 
-TODO: picture
+<img width="1680" alt="replay" src="https://github.com/Fantom-foundation/Aida/assets/40288710/bd922eb5-c8cb-4beb-8506-4cc0263a0882">
 
 ```
 ./build/aida-trace replay --aida-db /path/to/aida-db --trace-file /path/to/trace_file <blockNumFirst> <blockNumLast>
