@@ -1,7 +1,7 @@
 ## Aida UpdateSet
 Generate UpdateSet from substate. UpdateSet is a merge of substate range. Used as precomputed sets of merged substates for quicker advancing world state.
 
-TODO: picture
+<img width="643" alt="updateset" src="https://github.com/Fantom-foundation/Aida/assets/40288710/efda76e8-0d6e-4b34-9fac-9431caae3f6f">
 
 ### GenUpdateSet Command
 Generate the UpdateSet.
