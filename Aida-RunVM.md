@@ -1,4 +1,4 @@
-## Run VM
+## Aida RunVM
 
 ### Overview
 A tool for simulating a block processing with an experimental StateDB and/or virtual machine.

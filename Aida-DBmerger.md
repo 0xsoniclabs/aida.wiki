@@ -1,4 +1,4 @@
-## DB-Merger
+## Aida Database
 This tool merges various datasets to a single TestDB.
 
 ### AutoGen Command

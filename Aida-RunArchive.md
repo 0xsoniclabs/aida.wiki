@@ -1,4 +1,4 @@
-## Run Archive
+## Aida RunArchive
 
 ### Overview
 A tool for simulating opera block processing on real world historical data (mainnet/testnet)

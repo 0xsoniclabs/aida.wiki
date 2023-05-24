@@ -1,4 +1,4 @@
-## Run API-Replay
+## Aida API-Replay
 **API-Replay** is a command for testing RPC interface inside StateDB. It tests the correctness of the historic data in StateDB, communication between StateDB and VM and the RPC interface itself.
 
 It replays **RPC requests** into the **StateDB** and compares the result with response in record. Any unmatched results are logged and if not specifically turned off with `--continue-on-failure` flag, it will shut down the replay since any inconsistency in data needs to be investigated immediately.

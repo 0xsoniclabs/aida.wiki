@@ -1,4 +1,4 @@
-## Substate
+## Aida Substate
 Aida-substate is a tools for simulate a blockchain virtual machine using substate -- a smallest fragment of world state to execute/validate a transaction. It offers an off-the-chain execution environment which allows execution of transactions in isolation.
 
 ![image](https://user-images.githubusercontent.com/6135904/235141883-10ec1587-e2ab-4db9-837c-d10309384855.png)

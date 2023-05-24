@@ -1,4 +1,4 @@
-## Trace
+## Aida Trace
 Trace cli tool provides storage trace recording and replaying functionality.
 
 ### Overview
@@ -125,7 +125,7 @@ GLOBAL:
 Executes storage trace using substates
 
 ```
-./build/aida-trace replay --aida-db /path/to/aida-db --trace-file /path/to/trace_file <blockNumFirst> <blockNumLast>
+./build/aida-trace replay-substate --aida-db /path/to/aida-db --trace-file /path/to/trace_file <blockNumFirst> <blockNumLast>
 ```
 reads the recorded traces and re-executes state operations from block `<blockNumFirst>` to `<blockNumLast>`. The storage operations are executed sequentially in the order they were recorded. The tool iterates through substates to construct a partial stateDB such that the replayed storage operations can simulate read/write with actual data.
 

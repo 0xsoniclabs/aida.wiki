@@ -1,14 +1,43 @@
-### Generate an update-set database
+## Aida UpdateSet
+Generate UpdateSet from substate. UpdateSet is a merge of substate range. Used as precomputed sets of merged substates for quicker advancing world state.
 
-**Run**
+TODO: picture
 
-`./build/gen-update-set --worldstatedir path/to/world-state --updatedir path/to/updatedb 4564026 41000000 1000000`
-generates piecewise update-sets (merges of output substates) at every 1000000 blocks starting from block 4564026 to block 41000000 and stores them in updateDB. SubstateAlloc of block 4564025 from the world state is reocrded as the first update-set if --worldstatedir is provided. The subsequence update-sets happen at block 5000000 and every 1000000 blocks afterwards. 
+### GenUpdateSet Command
+Generate the UpdateSet.
 
-**Options**
+```
+./build/aida-updateset generate --world-state path/to/world-state --update-db path/to/update-db `<blockNumLast>` `<interval>`
+```
+generates piecewise update-sets (merges of output substates) at every `<interval>` blocks starting from block 4564026 to block `<blockNumLast>` and stores them in updateDB. SubstateAlloc of block 4564025 from the world state is reocrded as the first update-set if --world-state is provided. The subsequence update-sets happen every `<interval>` blocks afterwards.
 
- - `--substatedir` sets directory containing substate database. Default: `./substate.fantom`
- - `--updatedir` sets directory containing update-set database.
- - `--validate` validate the state after replaying traces.
- - `--worldstatedir` sets directory containing world state database.
- - `--workers` sets the number of worker threads.
+#### Options
+```
+GLOBAL:
+    --chainid   choose chain id
+    --deletion-db           sets the directory containing deleted accounts database
+    --update-db             set update-set database directory
+    --update-buffer-size    buffer size for holding update set in MiB (default: 1<<64 - 1)
+    --validate              enables validation (default: false)
+    --world-state           world state snapshot database path
+    --workers               number of worker threads that execute in parallel (default: 4)
+    --substate-db           data directory for substate recorder/replayer
+    --log                   level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
+```
+
+### UpdateSetStats Command
+Print number of accounts and storage keys in update-set.
+
+```
+./build/aida-updateset stats --aida-db /path/to/aida-db --update-db path/to/update-db `<blockNumLast>`
+```
+The stats command requires one arguments: `<blockNumLast>` - the last block of update-set.
+
+#### Options
+```
+GLOBAL:
+    --update-db             set update-set database directory
+    --aida-db               set substate, updateset and deleted accounts directory
+```
+
+
