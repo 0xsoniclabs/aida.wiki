@@ -1,11 +1,11 @@
-## Aida Stochastic
-### Overview
+# Aida Stochastic
+## Overview
 This is a stochastic tool for producing random workloads using Markovian Processes.
 
 ![stochastic diagram](https://github.com/Fantom-foundation/Aida/assets/40288710/1b980c8e-84a0-4b0e-95a0-f7a9f63cab26)
 
 
-### Classification
+## Classification
 * System Under Test
     * StateDB
 * Configurable Functional Tests
@@ -17,7 +17,7 @@ This is a stochastic tool for producing random workloads using Markovian Process
 * Data set
     * Synthetic
 
-### Generate Command
+## Generate Command
 ```
 ./build/aida-stochastic generate
 ./build/aida-stochastic estimate events.json
@@ -26,9 +26,9 @@ This is a stochastic tool for producing random workloads using Markovian Process
 
 The stochastic produces an events.json file with uniform parameters
 
-#### Options
+### Options
 ```
-GLOBAL:
+replay:
     --block-length          defines the number of transactions per block (default: 10)
     --sync-period           defines the number of blocks per sync-period (default: 300)
     --transaction-length    determines indirectly the length of a transaction (default: 10)
@@ -38,22 +38,22 @@ GLOBAL:
     --snapshot-depth        depth of snapshot history (default: 100)
 ```
 
-### Estimate Command
+## Estimate Command
 ```
-./build/aida-stochastic record <first-block> <last-block>
+./build/aida-stochastic record <blockNumFirst> <blockNumLast>
 ./build/aida-stochastic estimate events.json
-./build/aida-stochastic replay <block#> simulation.json
+./build/aida-stochastic replay <simulationLength> <simulation.json>
 ```
 
 The stochastic estimator command requires one argument: `<events.json>`
 
 `<events.json>` is the event file produced by the stochastic recorder.
 
-### Record Command
+## Record Command
 Recorder collects events while running the block processor. Produces event statistics for estimator (as events.json).
 
 ```
-./build/aida-stochastic record <first-block> <last-block>
+./build/aida-stochastic record <blockNumFirst> <blockNumLast>
 ```
 
 The stochastic record command requires two arguments: `<blockNumFirst> <blockNumLast>`
@@ -61,9 +61,9 @@ The stochastic record command requires two arguments: `<blockNumFirst> <blockNum
 `<blockNumFirst>` and `<blockNumLast>` are the first and
 last block for recording events.
 
-#### Options
+### Options
 ```
-GLOBAL:
+record:
     --aida-db            set substate, updateset and deleted accounts directory
     --cpu-profile        enables CPU profiling
     --quiet              disable progress report (default: false)
@@ -74,23 +74,23 @@ GLOBAL:
     --substate-db        data directory for substate recorder/replayer
 ```
 
-### Replay Command
+## Replay Command
 Replay performs random walk / does sampling for executing StateDB operations
 
 ```
-./build/aida-stochastic record <first-block> <last-block>
+./build/aida-stochastic record <blockNumFirst> <blockNumLast>
 ./build/aida-stochastic estimate events.json
-./build/aida-stochastic replay <block#> simulation.json
+./build/aida-stochastic replay <simulationLength> <simulation.json>
 ```
 
-The stochastic replay command requires two argument: `<simulation-length> <simulation.json> `
+The stochastic replay command requires two argument: `<simulationLength> <simulation.json>`
 
-`<simulation-length>` determines the number of blocks
+`<simulationLength>` determines the number of blocks
 `<simulation.json>` contains the simulation parameters produced by the stochastic estimator.
 
-#### Options
+### Options
 ```
-GLOBAL:
+replay:
     --aida-db               set substate, updateset and deleted accounts directory
     --carmen-schema         select the DB schema used by Carmen's current state DB (default: 0)
     --continue-on-failure   continue execute after validation failure detected (default: false)
@@ -109,10 +109,12 @@ GLOBAL:
     --shadow-db             use this flag when using an existing ShadowDb
     --db-shadow-impl        select state DB implementation to shadow the prime DB implementation
     --db-shadow-variant     select a state DB variant to shadow the prime DB implementation
+    --balance-range         sets the balance range of the stochastic simulation
+    --nonce-range           sets nonce range for stochastic simulation
     --log                   level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 ```
 
-### Visualize Command
+## Visualize Command
 Visualize collected events and estimation parameters. Uses web-browser for visualization.
 
 On http://localhost:PORT displays:
@@ -122,7 +124,7 @@ On http://localhost:PORT displays:
 * Etc.
 
 ```
-./build/aida-stochastic record <first-block> <last-block>
+./build/aida-stochastic record <blockNumFirst> <blockNumLast>
 ./build/aida-stochastic visualize events.json
 ```
 
@@ -130,8 +132,8 @@ The stochastic visualize command requires one argument: `<events.json>`
 
 `<events.json>` is the event file produced by the stochastic recorder.`
 
-#### Options
+### Options
 ```
-GLOBAL:
+visualize:
     --port  enable visualization on `PORT` (default: 8080)
 ```

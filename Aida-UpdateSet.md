@@ -1,9 +1,10 @@
-## Aida UpdateSet
+# Aida UpdateSet
+## Overview
 Generate UpdateSet from substate. UpdateSet is a merge of substate range. Used as precomputed sets of merged substates for quicker advancing world state.
 
 <img width="643" alt="updateset" src="https://github.com/Fantom-foundation/Aida/assets/40288710/efda76e8-0d6e-4b34-9fac-9431caae3f6f">
 
-### GenUpdateSet Command
+## GenUpdateSet Command
 Generate the UpdateSet.
 
 ```
@@ -11,9 +12,9 @@ Generate the UpdateSet.
 ```
 generates piecewise update-sets (merges of output substates) at every `<interval>` blocks starting from block 4564026 to block `<blockNumLast>` and stores them in updateDB. SubstateAlloc of block 4564025 from the world state is reocrded as the first update-set if --world-state is provided. The subsequence update-sets happen every `<interval>` blocks afterwards.
 
-#### Options
+### Options
 ```
-GLOBAL:
+GenUpdateSet:
     --chainid   choose chain id
     --deletion-db           sets the directory containing deleted accounts database
     --update-db             set update-set database directory
@@ -25,7 +26,7 @@ GLOBAL:
     --log                   level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 ```
 
-### UpdateSetStats Command
+## UpdateSetStats Command
 Print number of accounts and storage keys in update-set.
 
 ```
@@ -33,9 +34,9 @@ Print number of accounts and storage keys in update-set.
 ```
 The stats command requires one arguments: `<blockNumLast>` - the last block of update-set.
 
-#### Options
+### Options
 ```
-GLOBAL:
+UpdateSetStats:
     --update-db             set update-set database directory
     --aida-db               set substate, updateset and deleted accounts directory
 ```

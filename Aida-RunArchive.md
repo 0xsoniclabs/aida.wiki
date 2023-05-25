@@ -1,9 +1,8 @@
-## Aida RunArchive
-
-### Overview
+# Aida RunArchive
+## Overview
 A tool for simulating opera block processing on real world historical data (mainnet/testnet)
 
-### Classification
+## Classification
 * System Under Test
     * ArchiveDB
     * Virtual machine
@@ -13,7 +12,7 @@ A tool for simulating opera block processing on real world historical data (main
     * Mainnet
     * Testnet
 
-### Run
+## Run
 ```
 ./build/aida-runarchive --substate-db path/to/substatedb --db-src path/to/statedb/with/archive 4564026 5000000
 ```
@@ -22,7 +21,7 @@ executes transactions from block 4,564,026 to 5,000,000 using the historic data 
 ![runarchive diagram](https://github.com/Fantom-foundation/Aida/assets/40288710/05032eb5-8d15-4251-ac80-7735fb20c0b2)
 
 
-#### Options
+### Options
 ```
 GLOBAL:
     --cpu-profile   records a CPU profile for the replay to be inspected using `pprof`

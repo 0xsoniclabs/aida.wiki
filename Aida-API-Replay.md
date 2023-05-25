@@ -1,4 +1,5 @@
-## Aida API-Replay
+# Aida API-Replay
+## Overview
 **API-Replay** is a command for testing RPC interface inside StateDB. It tests the correctness of the historic data in StateDB, communication between StateDB and VM and the RPC interface itself.
 
 It replays **RPC requests** into the **StateDB** and compares the result with response in record. Any unmatched results are logged and if not specifically turned off with `--continue-on-failure` flag, it will shut down the replay since any inconsistency in data needs to be investigated immediately.
@@ -17,14 +18,14 @@ As off right now, these are the supported methods for both `eth` and `ftm` names
 ![API-Replay](https://user-images.githubusercontent.com/84449820/234000908-d1108a9f-0b61-448f-8fb8-9feb4cd13a83.png)
 
 
-### Run
+## Run
 ```
 ./build/aida-apireplay --api-recording path/to/api-recording --db-src path/to/statedb/with/archive --substate-db path/to/substate <blockNumFirst> <blockNumLast>
 ```
 executes recorded requests into StateDB with block range between **blockNumFirst-blockNumLast** and compares its results with recorded responses. \
 **Requests need to be in block range of given StateDB otherwise they will not be executed.**
 
-#### Options
+### Options
 ```
 GLOBAL:
     --aida-db               set substate, updateset and deleted accounts directory

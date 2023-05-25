@@ -1,11 +1,10 @@
-## Aida RunVM
-
-### Overview
+# Aida RunVM
+## Overview
 A tool for simulating a block processing with an experimental StateDB and/or virtual machine.
 
 ![image](https://user-images.githubusercontent.com/6135904/233942473-17f4811f-1f2d-49c3-b026-0c0ac32dd8d9.png)
 
-### Classification
+## Classification
 * System Under Test
     * StateDB
     * Virtual Machine
@@ -21,13 +20,13 @@ A tool for simulating a block processing with an experimental StateDB and/or vir
     * Mainnet substate
     * Testnet substate
 
-### Run
+## Run
 ```
 ./build/aida-runvm --aida-db path/to/aida-db --db-impl <geth/carmen/memory/flat> --vm-impl <geth, lfvm> <blockNumFirst> <blockNumLast>
 ```
 This command performs block processing of the specified block range (inclusive). The initial StateDB is primed using substate from `--aida-db`. During block processing, a transaction calls a virtual machine which issues a series of StateDB operations to a selected storage system.
 
-#### Options
+### Options
 ```
 GLOBAL:
     --aida-db value            set substate, updateset and deleted accounts directory

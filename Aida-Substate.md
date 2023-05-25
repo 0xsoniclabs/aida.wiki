@@ -1,9 +1,10 @@
-## Aida Substate
+# Aida Substate
+## Overview
 Aida-substate is a tools for simulate a blockchain virtual machine using substate -- a smallest fragment of world state to execute/validate a transaction. It offers an off-the-chain execution environment which allows execution of transactions in isolation.
 
 ![image](https://user-images.githubusercontent.com/6135904/235141883-10ec1587-e2ab-4db9-837c-d10309384855.png)
 
-### Classification:
+## Classification:
 * System Under Test
   * Virtual Machine
 * Functional Tests
@@ -15,7 +16,7 @@ Aida-substate is a tools for simulate a blockchain virtual machine using substat
   * Mainnet
   * Testnet
 
-### Tools
+## Tools
 The substate tools use a variety of commands to replay and profile transactions.
 
  - replay                executes full state transitions and checks output consistency
@@ -28,8 +29,8 @@ The substate tools use a variety of commands to replay and profile transactions.
  - key-stats             computes usage statistics of accessed storage keys
  - location-stats        computes usage statistics of accessed storage locations
 
-### Replay Command
-Executes full state transitions and check output consistency
+## Replay Command
+Executes full state transitions and check output consistency.
 ```
 ./build/aida-substate replay --aida-db /path/to/aida_db  --vm-impl <geth, lfvm> <blockNumFirst> <blockNumLast>
 ```
@@ -39,9 +40,9 @@ The substate-cli replay command requires two arguments:
 `<blockNumFirst>` and `<blockNumLast>` are the first and
 last block of the inclusive range of blocks to replay transactions.
 
-#### Options
+### Options
 ```
-GLOBAL:
+replay:
     --chainid                ChainID for replayer (default: 250)
     --profiling-call        enable profiling for EVM call
     --micro-profiling       enable micro-profiling of EVM
@@ -60,8 +61,8 @@ GLOBAL:
     --log                   level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 ```
 
-### GenDeletedAccounts Command
-Executes full state transitions and record suicided accounts
+## GenDeletedAccounts Command
+Executes full state transitions and record suicided accounts.
 ```
 ./build/aida-substate gen-deleted-accounts --substate-db /path/to/substate_db  --deletion-db /path/to/deletion_db <blockNumFirst> <blockNumLast>
 ```
@@ -71,9 +72,9 @@ The substate-cli gen-deleted-accounts command requires two arguments:
 `<blockNumFirst>` and `<blockNumLast>` are the first and
 last block of the inclusive range of blocks to replay transactions.
 
-#### Options
+### Options
 ```
-GLOBAL:
+gen-deleted-accounts:
     --chainid       ChainID for replayer (default: 250)
     --workers       number of worker threads that execute in parallel (default: 4)
     --substate-db   data directory for substate recorder/replayer
@@ -81,8 +82,8 @@ GLOBAL:
     --log           level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 ```
 
-### GetStorageUpdateSize Command
-Returns changes in storage size by transactions in the specified block range
+## GetStorageUpdateSize Command
+Returns changes in storage size by transactions in the specified block range.
 ```
 ./build/aida-substate storage-size --substate-db /path/to/substate_db <blockNumFirst> <blockNumLast>
 ```
@@ -94,17 +95,17 @@ last block of the inclusive range of blocks to replay transactions.
 
 Output log format: (block, timestamp, transaction, account, storage update size, storage size in input substate, storage size in output substate)
 
-#### Options
+### Options
 ```
-GLOBAL:
+storage-size:
     --chainid       ChainID for replayer (default: 250)
     --workers       number of worker threads that execute in parallel (default: 4)
     --substate-db   data directory for substate recorder/replayer
     --log           level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 ```
 
-### GetCode Command
-Write all contracts into a database
+## GetCode Command
+Write all contracts into a database.
 ```
 ./build/aida-substate code --substate-db /path/to/substate_db --db /path/to/contracts_db <blockNumFirst> <blockNumLast>
 ```
@@ -116,17 +117,17 @@ last block of the inclusive range of blocks to replay transactions.
 
 The contracts of the block range are written into a levelDB database.
 
-#### Options
+### Options
 ```
-GLOBAL:
+code:
     --chainid       ChainID for replayer (default: 250)
     --db            path to contracts database
     --workers       number of worker threads that execute in parallel (default: 4)
     --substate-db   data directory for substate recorder/replayer
 ```
 
-### GetCodeSize Command
-Reports code size and nonce of smart contracts in the specified block range
+## GetCodeSize Command
+Reports code size and nonce of smart contracts in the specified block range.
 ```
 ./build/aida-substate code-size --substate-db /path/to/substate_db <blockNumFirst> <blockNumLast>
 ```
@@ -138,16 +139,16 @@ last block of the inclusive range of blocks to replay transactions.
 
 Output log format: (block, timestamp, transaction, account, code size, nonce, transaction type)
 
-#### Options
+### Options
 ```
-GLOBAL:
+code-size:
     --chainid       ChainID for replayer (default: 250)
     --workers       number of worker threads that execute in parallel (default: 4)
     --substate-db   data directory for substate recorder/replayer
 ```
 
-### SubstateDump Command
-Returns content in substates in json format
+## SubstateDump Command
+Returns content in substates in json format.
 ```
 ./build/aida-substate dump --substate-db /path/to/substate_db <blockNumFirst> <blockNumLast>
 ```
@@ -157,15 +158,15 @@ The substate-cli dump command requires two arguments:
 `<blockNumFirst>` and `<blockNumLast>` are the first and
 last block of the inclusive range of blocks to replay transactions.
 
-#### Options
+### Options
 ```
-GLOBAL:
+dump:
     --workers       number of worker threads that execute in parallel (default: 4)
     --substate-db   data directory for substate recorder/replayer
 ```
 
-### GetAddressStats Command
-Computes usage statistics of addresses
+## GetAddressStats Command
+Computes usage statistics of addresses.
 ```
 ./build/aida-substate address-stats --substate-db /path/to/substate_db <blockNumFirst> <blockNumLast>
 ```
@@ -177,16 +178,16 @@ last block of the inclusive range of blocks to be analysed.
 
 Statistics on the usage of addresses are printed to the console.
 
-#### Options
+### Options
 ```
-GLOBAL:
+address-stats:
     --chainid       ChainID for replayer (default: 250)
     --workers       number of worker threads that execute in parallel (default: 4)
     --substate-db   data directory for substate recorder/replayer
 ```
 
-### GetKeyStats Command
-Computes usage statistics of accessed storage keys
+## GetKeyStats Command
+Computes usage statistics of accessed storage keys.
 ```
 ./build/aida-substate key-stats --substate-db /path/to/substate_db <blockNumFirst> <blockNumLast>
 ```
@@ -198,19 +199,19 @@ last block of the inclusive range of blocks to be analysed.
 
 Statistics on the usage of accessed storage keys are printed to the console.
 
-#### Options
+### Options
 ```
-GLOBAL:
+key-stats:
     --chainid       ChainID for replayer (default: 250)
     --workers       number of worker threads that execute in parallel (default: 4)
     --substate-db   data directory for substate recorder/replayer
     --log           level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 ```
 
-### GetLocationStats Command
-computes usage statistics of accessed storage locations
+## GetLocationStats Command
+Computes usage statistics of accessed storage locations.
 ```
-./build/aida-substate key-stats --substate-db /path/to/substate_db <blockNumFirst> <blockNumLast>
+./build/aida-substate location-stats --substate-db /path/to/substate_db <blockNumFirst> <blockNumLast>
 ```
 The substate-cli key-stats command requires two arguments:
 `<blockNumFirst> <blockNumLast>`
@@ -220,26 +221,26 @@ last block of the inclusive range of blocks to be analysed.
 
 Statistics on the usage of accessed storage locations are printed to the console.
 
-#### Options
+### Options
 ```
-GLOBAL:
+location-stats:
     --chainid       ChainID for replayer (default: 250)
     --workers       number of worker threads that execute in parallel (default: 4)
     --substate-db   data directory for substate recorder/replayer
     --log           level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 ```
 
-### Db Command
+## Db Command
 A set of commands on substate DB
 
-#### Available subcommands
+### Available subcommands
 
 | subcommand | description                                                  |
 |------------|--------------------------------------------------------------|
 | clone      | Clone a given block range from src db to dst db              |
 | compact    | Compat LevelDB - discarding deleted and overwritten versions |
 
-#### Clone subcommand
+### Clone subcommand
 The substate-cli db clone command requires four arguments:
     `<srcPath> <dstPath> <blockNumFirst> <blockNumLast>`
 `<srcPath>` is the original substate database to read the information.
@@ -250,7 +251,13 @@ last block of the inclusive range of blocks to clone.
 If dstPath doesn't exist, a new substate database is created.
 If dstPath exits, substates from src db are merged into dst db. Any overlapping blocks are overwrittenby the new value from src db.
 
-#### Compact subcommand
+#### Options
+```
+clone subcommand:
+    --workers       number of worker threads that execute in parallel (default: 4)
+```
+
+### Compact subcommand
 The substate-cli db compact command requires one argument:
 	`<dbPath>`
 
@@ -258,9 +265,6 @@ The substate-cli db compact command requires one argument:
 
 #### Options
 ```
-clone subcommand:
-    --workers       number of worker threads that execute in parallel (default: 4)
-
 compact subcommand:
     --log           level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 ```

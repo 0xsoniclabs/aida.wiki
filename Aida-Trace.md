@@ -1,7 +1,5 @@
-## Aida Trace
-Trace cli tool provides storage trace recording and replaying functionality.
-
-### Overview
+# Aida Trace
+## Overview
 Aida-Trace is a storage tracing tool that collects real-world storage traces
 from block processing on the main net and stores them in a compressed file format.
 
@@ -20,7 +18,7 @@ Aida consists of several tools, including the world-state manager creating
 initial world-states from the mainnet for a block, and trace that records
 and replays storage traces.
 
-### Classification
+## Classification
 * System Under Test
     * StateDB
 * Configurable Functional Tests
@@ -36,7 +34,7 @@ and replays storage traces.
     * Testnet
     * Stochastic traces
 
-### Build
+## Build
 `make aida-trace` generates executable file ./build/aida-trace
 
 `aida-trace` cli has four commands
@@ -48,7 +46,7 @@ and replays storage traces.
 | replay-substate   | Executes storage trace using substates                            |
 | compare-log       | Compares storage debug log between record and replay              |
 
-### TraceRecord Command
+## TraceRecord Command
 Captures and records StateDB operations while processing blocks
 
 ```
@@ -59,9 +57,9 @@ Captures and records StateDB operations while processing blocks
 
 simulates transaction execution from block `<blockNumFirst>` to (and including) block `<blockNumLast>` using [substate](https://github.com/Fantom-foundation/Substate). Storage operations executed during transaction processing are recorded into a compressed file format.
 
-#### Options
+### Options
 ```
-GLOBAL:
+record:
     --update-buffer-size    buffer size for holding update set in MiB (default: 1<<64 - 1)
     --cpu-profile           records a CPU profile for the replay to be inspected using `pprof`
     --sync-period           defines the number of blocks per sync-period (default: 300)
@@ -76,7 +74,7 @@ GLOBAL:
     --log                   level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 ```
 
-### TraceReplay Command
+## TraceReplay Command
 Executes storage trace
 
 ```
@@ -87,9 +85,9 @@ Executes storage trace
 
 reads the recorded traces and re-executes state operations from block `<blockNumFirst>` to `<blockNumLast>`. The tool initializes stateDB with accounts in the world state from option `--aida-db`. The storage operations are executed and update the stateDB sequentially in the order they were recorded.
 
-#### Options
+### Options
 ```
-GLOBAL:
+replay:
     --carmen-schema         select the DB schema used by Carmen's current state DB (default: 0)
     --chainid               ChainID for replayer (default: 250)
     --cpu-profile           records a CPU profile for the replay to be inspected using `pprof`
@@ -123,7 +121,7 @@ GLOBAL:
     --log                   level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 ```
 
-### TraceReplaySubstate Command
+## TraceReplaySubstate Command
 Executes storage trace using substates
 
 ```
@@ -131,9 +129,9 @@ Executes storage trace using substates
 ```
 reads the recorded traces and re-executes state operations from block `<blockNumFirst>` to `<blockNumLast>`. The storage operations are executed sequentially in the order they were recorded. The tool iterates through substates to construct a partial stateDB such that the replayed storage operations can simulate read/write with actual data.
 
-#### Options
+### Options
 ```
-GLOBAL:
+replay-substate:
     --chainid               ChainID for replayer (default: 250)
     --cpu-profile           records a CPU profile for the replay to be inspected using `pprof`
     --quiet                 disable progress report (default: false)
@@ -158,7 +156,7 @@ GLOBAL:
     --log                   level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 ```
 
-### TraceCompareLog Command
+## TraceCompareLog Command
 Compares storage debug log between record and replay
 
 ```
@@ -170,9 +168,9 @@ The trace compare-log command requires two arguments:
 `<blockNumFirst>` and `<blockNumLast>` are the first and
 last block of the inclusive range of blocks to replay storage traces.`,
 
-#### Options
+### Options
 ```
-GLOBAL:
+compare-log:
     --chainid               ChainID for replayer (default: 250)
     --quiet                 disable progress report (default: false)
     --db-impl               select state DB implementation (default: "geth")
