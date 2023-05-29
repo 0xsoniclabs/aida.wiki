@@ -17,6 +17,12 @@ This is a stochastic tool for producing random workloads using Markovian Process
 * Data set
     * Synthetic
 
+## Requirements
+TODO
+
+## Build
+TODO
+
 ## Generate Command
 ```
 ./build/aida-stochastic generate
