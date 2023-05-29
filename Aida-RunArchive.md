@@ -14,9 +14,9 @@ A tool for simulating opera block processing on real world historical data (main
 
 ## Run
 ```
-./build/aida-runarchive --substate-db path/to/substatedb --db-src path/to/statedb/with/archive 4564026 5000000
+./build/aida-runarchive --substate-db path/to/substatedb --db-src path/to/statedb/with/archive <blockNumFirst> <blockNumLast>
 ```
-executes transactions from block 4,564,026 to 5,000,000 using the historic data in the provided archive. Each transaction loads the historic state of its block and executes the transaction on it in read-only mode.
+executes transactions from block <blockNumFirst> to <blockNumLast> using the historic data in the provided archive. Each transaction loads the historic state of its block and executes the transaction on it in read-only mode.
 
 ![runarchive diagram](https://github.com/Fantom-foundation/Aida/assets/40288710/05032eb5-8d15-4251-ac80-7735fb20c0b2)
 
