@@ -2,7 +2,7 @@
 ## Overview
 A tool for simulating a block processing with an experimental StateDB and/or virtual machine.
 
-![image](https://user-images.githubusercontent.com/6135904/233942473-17f4811f-1f2d-49c3-b026-0c0ac32dd8d9.png)
+![run-vm](https://github.com/Fantom-foundation/Aida/assets/40288710/93ca0824-f2cf-4743-ab88-9f72c38f42e8)
 
 ## Classification
 * System Under Test
@@ -19,6 +19,12 @@ A tool for simulating a block processing with an experimental StateDB and/or vir
 * Data set (offline)
     * Mainnet substate
     * Testnet substate
+
+## Requirements
+TODO
+
+## Build
+TODO
 
 ## Run
 ```
