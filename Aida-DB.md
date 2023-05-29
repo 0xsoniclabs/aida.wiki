@@ -2,6 +2,8 @@
 ## Overview
 This tool merges various datasets to a single TestDB.
 
+<img width="1334" alt="aida-db" src="https://github.com/Fantom-foundation/Aida/assets/40288710/659b26af-83e6-4b20-b34f-445ff5e1c886">
+
 ## AutoGen Command
 Autogen generates aida-db patches and handles second opera for event generation. Generates event file, which is supplied into generate to create aida-db patch.
 
