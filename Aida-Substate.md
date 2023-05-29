@@ -16,6 +16,12 @@ Aida-substate is a tools for simulate a blockchain virtual machine using substat
   * Mainnet
   * Testnet
 
+## Requirements
+TODO
+
+## Build
+TODO
+
 ## Tools
 The substate tools use a variety of commands to replay and profile transactions.
 
