@@ -34,6 +34,9 @@ and replays storage traces.
     * Testnet
     * Stochastic traces
 
+## Requirements
+TODO
+
 ## Build
 `make aida-trace` generates executable file ./build/aida-trace
 
