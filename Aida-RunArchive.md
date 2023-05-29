@@ -12,6 +12,12 @@ A tool for simulating opera block processing on real world historical data (main
     * Mainnet
     * Testnet
 
+## Requirements
+TODO
+
+## Build
+TODO
+
 ## Run
 ```
 ./build/aida-runarchive --substate-db path/to/substatedb --db-src path/to/statedb/with/archive <blockNumFirst> <blockNumLast>
