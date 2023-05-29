@@ -1,6 +1,6 @@
 # Aida Stochastic
 ## Overview
-This is a stochastic tool for producing random workloads using Markovian Processes.
+This is a stochastic tool for producing random workloads using Markovian Processes. TODO: extend overview
 
 ![stochastic diagram](https://github.com/Fantom-foundation/Aida/assets/40288710/1b980c8e-84a0-4b0e-95a0-f7a9f63cab26)
 
