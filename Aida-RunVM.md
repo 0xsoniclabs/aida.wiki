@@ -1,6 +1,6 @@
 # Aida RunVM
 ## Overview
-A tool for simulating a block processing with an experimental StateDB and/or virtual machine.
+A tool for simulating a block processing with an experimental StateDB and/or virtual machine. TODO: extend overview
 
 ![run-vm](https://github.com/Fantom-foundation/Aida/assets/40288710/93ca0824-f2cf-4743-ab88-9f72c38f42e8)
 
