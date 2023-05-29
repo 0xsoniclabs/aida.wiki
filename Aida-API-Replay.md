@@ -17,6 +17,14 @@ As off right now, these are the supported methods for both `eth` and `ftm` names
 
 ![API-Replay](https://user-images.githubusercontent.com/84449820/234000908-d1108a9f-0b61-448f-8fb8-9feb4cd13a83.png)
 
+## Classification
+TODO
+
+## Requirements
+TODO
+
+## Build
+TODO
 
 ## Run
 ```
