@@ -6,6 +6,12 @@ The Aida Worldstate uses an intermediate database with condensed EVM state to su
 alternative client subsystems execution, profiling, and testing. It should not be seen
 as a target client database.
 
+## Classification
+TODO
+
+## Requirements
+TODO
+
 ## Build
 You need a configured Go language environment to build the CLI application.
 Please check the [Go documentation](https://go.dev)
