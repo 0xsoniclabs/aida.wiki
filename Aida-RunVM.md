@@ -21,10 +21,17 @@ A tool for simulating a block processing with an experimental StateDB and/or vir
     * Testnet substate
 
 ## Requirements
+You need a configured Go language environment to build the CLI application.
+Please check the [Go documentation](https://go.dev)
+for the details of installing the language compiler on your system.
+
 TODO
 
 ## Build
-TODO
+To build the `aida-runvm` application, run `make aida-runvm`.
+
+The build process downloads all the needed modules and libraries, you don't need to install these manually.
+The `aida-runvm` executable application will be created in `/build` folder.
 
 ## Run
 ```

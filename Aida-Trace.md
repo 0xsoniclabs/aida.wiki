@@ -35,12 +35,24 @@ and replays storage traces.
     * Stochastic traces
 
 ## Requirements
+You need a configured Go language environment to build the CLI application.
+Please check the [Go documentation](https://go.dev)
+for the details of installing the language compiler on your system.
+
 TODO
 
 ## Build
-`make aida-trace` generates executable file ./build/aida-trace
+To build the `aida-trace` application, run `make aida-trace`.
 
-`aida-trace` cli has four commands
+The build process downloads all the needed modules and libraries, you don't need to install these manually.
+The `aida-trace` executable application will be created in `/build` folder.
+
+### Run
+To use Aida Trace, execute the compiled binary with the command and flags for the desired operation.
+
+```shell
+./build/aida-trace command [command options] [arguments...]
+```
 
 | command           | description                                                       |
 |-------------------|-------------------------------------------------------------------|

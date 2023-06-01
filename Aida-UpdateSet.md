@@ -8,10 +8,29 @@ Generate UpdateSet from substate. UpdateSet is a merge of substate range. Used a
 TODO
 
 ## Requirements
+You need a configured Go language environment to build the CLI application.
+Please check the [Go documentation](https://go.dev)
+for the details of installing the language compiler on your system.
+
 TODO
 
 ## Build
-TODO
+To build the `aida-updateset` application, run `make aida-updateset`.
+
+The build process downloads all the needed modules and libraries, you don't need to install these manually.
+The `aida-updateset` executable application will be created in `/build` folder.
+
+### Run
+To use Aida UpdateSet, execute the compiled binary with the command and flags for the desired operation.
+
+```shell
+./build/aida-updateset command [command options] [arguments...]
+```
+
+| command      | description                                             |
+|--------------|---------------------------------------------------------|
+| generate     | Generate update-set from substate                       |
+| stats        | Print number of accounts and storage keys in update-set |
 
 ## GenUpdateSet Command
 Generate the UpdateSet.

@@ -13,10 +13,17 @@ A tool for simulating opera block processing on real world historical data (main
     * Testnet
 
 ## Requirements
+You need a configured Go language environment to build the CLI application.
+Please check the [Go documentation](https://go.dev)
+for the details of installing the language compiler on your system.
+
 TODO
 
 ## Build
-TODO
+To build the `aida-runarchive` application, run `make aida-runarchive`.
+
+The build process downloads all the needed modules and libraries, you don't need to install these manually.
+The `aida-runarchive` executable application will be created in `/build` folder.
 
 ## Run
 ```

@@ -17,23 +17,36 @@ Aida-substate is a tools for simulate a blockchain virtual machine using substat
   * Testnet
 
 ## Requirements
+You need a configured Go language environment to build the CLI application.
+Please check the [Go documentation](https://go.dev)
+for the details of installing the language compiler on your system.
+
 TODO
 
 ## Build
-TODO
+To build the `aida-substate` application, run `make aida-substate`.
 
-## Tools
-The substate tools use a variety of commands to replay and profile transactions.
+The build process downloads all the needed modules and libraries, you don't need to install these manually.
+The `aida-substate` executable application will be created in `/build` folder.
 
- - replay                executes full state transitions and checks output consistency
- - gen-deleted-accounts  executes full state transitions and records suicided accounts
- - storage-size          returns the change in storage size by transactions in the specified block range
- - code                  write all contracts into a database
- - code-size             reports code size and nonce of smart contracts in the specified block range
- - dump                  returns content in substates in json format
- - address-stats         computes usage statistics of addresses
- - key-stats             computes usage statistics of accessed storage keys
- - location-stats        computes usage statistics of accessed storage locations
+### Run
+To use Aida Substate, execute the compiled binary with the command and flags for the desired operation.
+
+```shell
+./build/aida-substate command [command options] [arguments...]
+```
+
+| command               | description                                                                     |
+|-----------------------|---------------------------------------------------------------------------------|
+| replay                | Executes full state transitions and checks output consistency                   |
+| gen-deleted-accounts  | Executes full state transitions and records suicided accounts                   |
+| storage-size          | Returns the change in storage size by transactions in the specified block range |
+| code                  | Write all contracts into a database                                             |
+| code-size             | Reports code size and nonce of smart contracts in the specified block range     |
+| dump                  | Returns content in substates in json format                                     |
+| address-stats         | Computes usage statistics of addresses                                          |
+| key-stats             | Computes usage statistics of accessed storage keys                              |
+| location-stats        | Computes usage statistics of accessed storage locations                         |
 
 ## Replay Command
 Executes full state transitions and check output consistency.

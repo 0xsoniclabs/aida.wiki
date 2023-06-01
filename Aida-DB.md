@@ -8,10 +8,32 @@ This tool merges various datasets to a single TestDB. TODO: extend overview
 TODO
 
 ## Requirements
+You need a configured Go language environment to build the CLI application.
+Please check the [Go documentation](https://go.dev)
+for the details of installing the language compiler on your system.
+
 TODO
 
 ## Build
-TODO
+To build the `aida-db` application, run `make aida-db`.
+
+The build process downloads all the needed modules and libraries, you don't need to install these manually.
+The `aida-db` executable application will be created in `/build` folder.
+
+### Run
+To use Aida DB, execute the compiled binary with the command and flags for the desired operation.
+
+```shell
+./build/aida-db command [command options] [arguments...]
+```
+
+| command  | description                                |
+|----------|--------------------------------------------|
+| autogen  | Autogen generates aida-db periodically     |
+| clone    | Clone can create aida-db copy or subset    |
+| generate | Generates aida-db from given events        |
+| merge    | Merge source databases into aida-db        |
+| stats    | Prints statistics about AidaDb             |
 
 ## Stats Command
 Prints statistics about AidaDb.
