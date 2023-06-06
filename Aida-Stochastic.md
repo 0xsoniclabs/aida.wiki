@@ -79,18 +79,16 @@ replay:
 ```
 
 ## Estimate Command
-```
-./build/aida-stochastic record <blockNumFirst> <blockNumLast>
-./build/aida-stochastic estimate events.json
-./build/aida-stochastic replay <simulationLength> <simulation.json>
-```
-
+The estimate command produces a simulation file from an events file. The estimator 
+calculates the parameters of distributions based on the statistics found in the events file.
 The stochastic estimator command requires one argument: `<events.json>`
 
 `<events.json>` is the event file produced by the stochastic recorder.
 
 ## Record Command
-Recorder collects events while running the block processor. Produces event statistics for estimator (as events.json).
+Recorder collects events while running the block processor on historical data. As a result 
+an events file is produced that can be converted to a simulation file by the estimator
+command.  
 
 ```
 ./build/aida-stochastic record <blockNumFirst> <blockNumLast>
@@ -115,15 +113,14 @@ record:
 ```
 
 ## Replay Command
-Replay performs random walk / does sampling for executing StateDB operations
+Replay performs random walk / does sampling for executing StateDB operations. It requires 
+a simulation file for its execution. 
 
 ```
-./build/aida-stochastic record <blockNumFirst> <blockNumLast>
-./build/aida-stochastic estimate events.json
-./build/aida-stochastic replay <simulationLength> <simulation.json>
+./build/aida-stochastic replay <block#> <simulation.json>
 ```
 
-The stochastic replay command requires two argument: `<simulationLength> <simulation.json>`
+The stochastic replay command requires two arguments: `<simulationLength> <simulation.json>`
 
 `<simulationLength>` determines the number of blocks
 `<simulation.json>` contains the simulation parameters produced by the stochastic estimator.
