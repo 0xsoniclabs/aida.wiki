@@ -56,34 +56,25 @@ To use Aida Stochastic, execute the compiled binary with the command and flags f
 ## Generate Command
 The generate command produces uniform/simple statistics, and an events file is written.
 
-A typical use case is fuzzing. For fuzzing, we use the following commands:
+The following command,
 
 ```
 ./build/aida-stochastic generate                        # generate a uniform/simple events file
-./build/aida-stochastic estimate events.json            # generate a simulation file
-./build/aida-stochastic replay <block#> simulation.json # run simulation for <block#> blocks
 ```
 
-The stochastic produces an events.json file with uniform parameters.
+produces an events.json file with uniform parameters.
 
 ### Options
 ```
 replay:
     --block-length          defines the number of transactions per block (default: 10)
     --sync-period           defines the number of blocks per sync-period (default: 300)
-    --transaction-length    determines indirectly the length of a transaction (default: 10)
+    --transaction-length    determines the length of a transaction indirectly (default: 10)
     --num-contracts         number of contracts to create (default: 1_000)
     --num-keys              number of keys to generate (default: 1_000)
     --num-values            number of values to generate (default: 1_000)
     --snapshot-depth        depth of snapshot history (default: 100)
 ```
-
-## Estimate Command
-The estimate command produces a simulation file from an events file. The estimator 
-calculates the parameters of distributions based on the statistics found in the events file.
-The stochastic estimator command requires one argument: `<events.json>`
-
-`<events.json>` is the event file produced by the stochastic recorder.
 
 ## Record Command
 Recorder collects events while running the block processor on historical data. As a result 
@@ -111,6 +102,13 @@ record:
     --workers            number of worker threads that execute in parallel (default: 4)
     --substate-db        data directory for substate recorder/replayer
 ```
+
+## Estimate Command
+The estimate command produces a simulation file from an events file. The estimator 
+calculates the parameters of distributions based on the statistics found in the events file.
+The stochastic estimator command requires one argument: `<events.json>`
+
+`<events.json>` is the event file produced by the stochastic recorder.
 
 ## Replay Command
 Replay performs random walk / does sampling for executing StateDB operations. It requires 
@@ -173,4 +171,24 @@ The stochastic visualize command requires one argument: `<events.json>`
 ```
 visualize:
     --port  enable visualization on `PORT` (default: 8080)
+```
+
+# Use Cases
+
+## Fuzzing 
+
+The following sequence of commands would run the fuzzing for `<block#>` blocks:
+```
+./build/aida-stochastic generate                        # generate a uniform/simple events file
+./build/aida-stochastic estimate events.json            # generate a simulation file
+./build/aida-stochastic replay <block#> simulation.json # run simulation for <block#> blocks
+```
+
+### Simulating historical data
+
+The following sequence of commands would run the fuzzing for `<block#>` blocks:
+```
+./build/aida-stochastic record <begin> <end>            # record historical between <begin> and <end> block range and write events file
+./build/aida-stochastic estimate events.json            # generate a simulation file
+./build/aida-stochastic replay <block#> simulation.json # run simulation for <block#> blocks
 ```
