@@ -1,9 +1,17 @@
 # Aida Stochastic
 ## Overview
-This is a stochastic tool for producing random workloads using Markovian Processes. TODO: extend overview
+This is a stochastic tool for producing random workloads using Markovian Processes for 
+ 1. fuzzing to increase the test coverage, find unexpected behaviour and bugs, and
+ 2. testing runtime/space behaviour for future workloads.
 
+The stochastic tool uses a random generator, parameterised distributions, and Markovian processes to mimic real-world test data. For fuzzing, a uniform Markovian process and simple parameters are used. For projecting future runtime/space behaviour, the Markovian process and parameters are learnt from historical data. 
+
+The workflow of the stochastic tool is shown below:
 ![stochastic diagram](https://github.com/Fantom-foundation/Aida/assets/40288710/1b980c8e-84a0-4b0e-95a0-f7a9f63cab26)
 
+We have two ways to produce an event file depending on the use case. If we would like to use the stochastic tool for fuzzing, 
+we generate simple/uniform distribution via the `Uniform Generate` tool; otherwise, we learn the parameters from historical data of the blockchain using the `Record` tool. The statistics/distribution of the event file can be visualised in the `Visualize` tool. For
+running the `Replay` tool, the event file is to be converted to a simulation file using the `Estimate` tool.  
 
 ## Classification
 * System Under Test
