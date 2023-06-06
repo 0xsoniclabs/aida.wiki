@@ -9,9 +9,9 @@ The stochastic tool uses a random generator, parameterised distributions, and Ma
 The workflow of the stochastic tool is shown below:
 ![stochastic diagram](https://github.com/Fantom-foundation/Aida/assets/40288710/1b980c8e-84a0-4b0e-95a0-f7a9f63cab26)
 
-We have two ways to produce an event file depending on the use case. If we would like to use the stochastic tool for fuzzing, 
-we generate simple/uniform distribution via the `Uniform Generate` tool; otherwise, we learn the parameters from historical data of the blockchain using the `Record` tool. The statistics/distribution of the event file can be visualised in the `Visualize` tool. For
-running the `Replay` tool, the event file is to be converted to a simulation file using the `Estimate` tool.  
+We have two ways to produce an events file depending on the use case. If we would like to use the stochastic tool for fuzzing, 
+we generate an events file via the `Uniform Generate` tool; otherwise, we record an events file from historical data of the blockchain using the `Record` tool. The statistics of the events file can be visualised in the `Visualizer` tool. For
+running the `Replay` tool, the events file is to be converted to a simulation file using the `Estimator` tool.
 
 ## Classification
 * System Under Test
@@ -54,13 +54,17 @@ To use Aida Stochastic, execute the compiled binary with the command and flags f
 | visualize  | Produces a graphical view of the estimated parameters for various distributions    |
 
 ## Generate Command
+The generate command produces uniform/simple statistics, and an events file is written.
+
+A typical use case is fuzzing. For fuzzing, we use the following commands:
+
 ```
-./build/aida-stochastic generate
-./build/aida-stochastic estimate events.json
-./build/aida-stochastic replay <block#> simulation.json
+./build/aida-stochastic generate                        # generate a uniform/simple events file
+./build/aida-stochastic estimate events.json            # generate a simulation file
+./build/aida-stochastic replay <block#> simulation.json # run simulation for <block#> blocks
 ```
 
-The stochastic produces an events.json file with uniform parameters
+The stochastic produces an events.json file with uniform parameters.
 
 ### Options
 ```
