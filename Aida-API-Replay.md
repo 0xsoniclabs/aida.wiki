@@ -43,16 +43,13 @@ executes recorded requests into StateDB with block range between **blockNumFirst
 ### Options
 ```
 GLOBAL:
-    --aida-db               set substate, updateset and deleted accounts directory
     --api-recording         path to file with recordings
     --shadow-db             enable shadowDb
     --chainid               choose chain id
     --continue-on-failure   does not stop the program when results do not match.
     --db-src                path to StateDB with archive
-    --db-variant            select between different StateDB implementation variants
     --db-logging            add detailed logging of db
     --log                   level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
-    --substate-db           path to Substate
     --vm-impl               select VM implementation
     --workers               number of worker threads that execute in parallel (default: 4)
     --trace                 enable tracing
