@@ -4,7 +4,6 @@
 
 It replays **RPC requests** into the **StateDB** and compares the result with response in record. Any unmatched results are logged and if not specifically turned off with `--continue-on-failure` flag, it will shut down the replay since any inconsistency in data needs to be investigated immediately.
 
-Substate is necessary for extracting timestamp of block in order to start EVM correctly.
 
 ShadowDb can be used with API-Replay - see [ShadowDb documentation](https://github.com/Fantom-foundation/Aida/wiki/ShadowDb) for more details
 
@@ -50,6 +49,8 @@ GLOBAL:
     --db-src                path to StateDB with archive
     --db-logging            add detailed logging of db
     --log                   level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
+    --log-to-file           enables logging any data mismatch into a file
+    --log-file-dir          sets dir where log file is going to be saved; default: /var/opera/Aida/logs
     --vm-impl               select VM implementation
     --workers               number of worker threads that execute in parallel (default: 4)
     --trace                 enable tracing
