@@ -1,6 +1,6 @@
 # Aida RunVM
 ## Overview
-A tool for simulating a block processing with an experimental StateDB and/or virtual machine. TODO: extend overview
+A tool for simulating state transition with an experimental StateDB and/or virtual machine. TODO: extend overview
 
 ![run-vm](https://github.com/Fantom-foundation/Aida/assets/40288710/93ca0824-f2cf-4743-ab88-9f72c38f42e8)
 
@@ -69,7 +69,7 @@ GLOBAL:
     --update-buffer-size       buffer size for holding update set in MiB (default: 1<<64 - 1)
     --chainid value            ChainID for replayer (default: 250)
     --continue-on-failure      continue execute after validation failure detected (default: false)
-    --quiet         disable progress report (default: false)
+    --quiet                    disable progress report (default: false)
     --sync-period value        defines the number of blocks per sync-period (default: 300)
     --keep-db                  if set, statedb is not deleted after run (default: false)
     --max-transactions value   limit the maximum number of processed transactions, default: unlimited (default: -1)
