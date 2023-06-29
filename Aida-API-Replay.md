@@ -44,7 +44,6 @@ executes recorded requests into StateDB with block range between **blockNumFirst
 GLOBAL:
     --api-recording         path to file with recordings
     --shadow-db             enable shadowDb
-    --chainid               choose chain id
     --continue-on-failure   does not stop the program when results do not match.
     --db-src                path to StateDB with archive
     --db-logging            add detailed logging of db
