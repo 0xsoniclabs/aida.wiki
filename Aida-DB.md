@@ -12,10 +12,18 @@ You need a configured Go language environment to build the CLI application.
 Please check the [Go documentation](https://go.dev)
 for the details of installing the language compiler on your system.
 
+As of right now (July 17. 2023), AidaDb from block `4564026` to block `64389756` requires ~700Gb of free space.
+
 TODO
 
 ## Build
 To build the `aida-db` application, run `make aida-db`.
+
+Easiest way to download latest AidaDb is to use `update` tool like this:
+```shell
+./build/aida-db update --aida-db /path/to/future/aida-db --db-tmp /path/to/tmp --chainid 250
+```
+Note that you need around 700 Gb of free space for whole Db
 
 The build process downloads all the needed modules and libraries, you don't need to install these manually.
 The `aida-db` executable application will be created in `/build` folder.
