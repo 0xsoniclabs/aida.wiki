@@ -80,7 +80,7 @@ record:
     --sync-period           defines the number of blocks per sync-period (default: 300)
     --quiet                 disable progress report (default: false)
     --chainid               ChainID for replayer (default: 250)
-    --trace-file            set storage trace's output directory
+    --trace-file            set storage trace file
     --trace-debug           enable debug output for tracing
     --debug-from            sets the first block to print trace debug (default: 0)
     --aida-db               set substate, updateset and deleted accounts directory
@@ -124,7 +124,8 @@ replay:
     --db-logging            enable logging of all DB operations (default: false)
     --db-shadow-impl        select state DB implementation to shadow the prime DB implementation
     --db-shadow-variant     select a state DB variant to shadow the prime DB implementation
-    --trace-file            set storage trace's output directory
+    --trace-file            set storage trace file
+    --trace-dir             set storage trace directory
     --trace-debug           enable debug output for tracing
     --debug-from            sets the first block to print trace debug (default: 0)
     --update-db             set update-set database directory
@@ -160,7 +161,8 @@ replay-substate:
     --db-shadow-impl        select state DB implementation to shadow the prime DB implementation
     --db-shadow-variant     select a state DB variant to shadow the prime DB implementation
     --sync-period           defines the number of blocks per sync-period (default: 300)
-    --trace-file            set storage trace's output directory
+    --trace-file            set storage trace file
+    --trace-dir             set storage trace directory
     --trace-debug           enable debug output for tracing
     --debug-from            sets the first block to print trace debug (default: 0)
     --validate              enables validation (default: false)
