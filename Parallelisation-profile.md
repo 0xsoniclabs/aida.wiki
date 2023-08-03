@@ -16,6 +16,11 @@ CREATE TABLE parallelprofile (
 	speedup FLOAT,		-- achievable speedup
 	ubNumProc INTEGER,	-- upper bound on the number of processors required to achieve speedup using Dilworht's theorem
 	numTx INTEGER		-- the number of transactions in a block
+        CREATE TABLE IF NOT EXISTS txProfile ( --  measuring runtime of individual transaction
+         block INTEGER,
+	 tx    INTEGER, 
+	 duration INTEGER
+       );
 );
 ```
 * `knit.R` is a rendering script for R Markdown document
