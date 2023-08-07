@@ -1,6 +1,6 @@
-# Aida Database
+# Util Db
 ## Overview
-This tool merges various datasets to a single TestDB. TODO: extend overview
+Is a util tool to update, manage and generate AidaDb.
 
 <img width="1334" alt="aida-db" src="https://github.com/Fantom-foundation/Aida/assets/40288710/659b26af-83e6-4b20-b34f-445ff5e1c886">
 
@@ -17,22 +17,22 @@ As of right now (July 17. 2023), AidaDb from block `4564026` to block `64389756`
 TODO
 
 ## Build
-To build the `aida-db` application, run `make aida-db`.
+To build the `util-db` application, run `make util-db`.
 
 Easiest way to download latest AidaDb is to use `update` tool like this:
 ```shell
-./build/aida-db update --aida-db /path/to/future/aida-db --db-tmp /path/to/tmp --chainid 250
+./build/util-db update --aida-db /path/to/future/aida-db --db-tmp /path/to/tmp --chainid 250
 ```
 Note that you need around 700 Gb of free space for whole Db
 
 The build process downloads all the needed modules and libraries, you don't need to install these manually.
-The `aida-db` executable application will be created in `/build` folder.
+The `util-db` executable application will be created in `/build` folder.
 
 ### Run
-To use Aida DB, execute the compiled binary with the command and flags for the desired operation.
+To use Util DB, execute the compiled binary with the command and flags for the desired operation.
 
 ```shell
-./build/aida-db command [command options] [arguments...]
+./build/util-db command [command options] [arguments...]
 ```
 
 | command  | description                                |
