@@ -1,8 +1,8 @@
-# Aida RunVM
+# Aida VM SDb
 ## Overview
 A tool for simulating state transition with an experimental StateDB and/or virtual machine. TODO: extend overview
 
-![run-vm](https://github.com/Fantom-foundation/Aida/assets/40288710/93ca0824-f2cf-4743-ab88-9f72c38f42e8)
+![VM-SDb](https://github.com/Fantom-foundation/Aida/assets/40288710/93ca0824-f2cf-4743-ab88-9f72c38f42e8)
 
 ## Classification
 * System Under Test
@@ -28,14 +28,14 @@ for the details of installing the language compiler on your system.
 TODO
 
 ## Build
-To build the `aida-runvm` application, run `make aida-runvm`.
+To build the `aida-vm-sdb` application, run `make aida-vm-sdb`.
 
 The build process downloads all the needed modules and libraries, you don't need to install these manually.
-The `aida-runvm` executable application will be created in `/build` folder.
+The `aida-vm-sdb` executable application will be created in `/build` folder.
 
 ## Run
 ```
-./build/aida-runvm --aida-db path/to/aida-db --db-impl <geth/carmen/memory/flat> --vm-impl <geth, lfvm> <blockNumFirst> <blockNumLast>
+./build/aida-vm-sdb --aida-db path/to/aida-db --db-impl <geth/carmen/memory/flat> --vm-impl <geth, lfvm> <blockNumFirst> <blockNumLast>
 ```
 This command performs block processing of the specified block range (inclusive). The initial StateDB is primed using substate from `--aida-db`. During block processing, a transaction calls a virtual machine which issues a series of StateDB operations to a selected storage system.
 
