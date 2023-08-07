@@ -1,4 +1,4 @@
-# Aida RunArchive
+# Aida VM ADb
 ## Overview
 A tool for simulating opera block processing on real world historical data (mainnet/testnet). TODO: extend overview
 
@@ -20,18 +20,18 @@ for the details of installing the language compiler on your system.
 TODO
 
 ## Build
-To build the `aida-runarchive` application, run `make aida-runarchive`.
+To build the `aida-vm-adb` application, run `make aida-vm-adb`.
 
 The build process downloads all the needed modules and libraries, you don't need to install these manually.
-The `aida-runarchive` executable application will be created in `/build` folder.
+The `aida-vm-adb` executable application will be created in `/build` folder.
 
 ## Run
 ```
-./build/aida-runarchive --substate-db path/to/substatedb --db-src path/to/statedb/with/archive <blockNumFirst> <blockNumLast>
+./build/aida-vm-adb --substate-db path/to/substatedb --db-src path/to/statedb/with/archive <blockNumFirst> <blockNumLast>
 ```
 executes transactions from block `<blockNumFirst>` to `<blockNumLast>` using the historic data in the provided archive. Each transaction loads the historic state of its block and executes the transaction on it in read-only mode.
 
-![runarchive diagram](https://github.com/Fantom-foundation/Aida/assets/40288710/05032eb5-8d15-4251-ac80-7735fb20c0b2)
+![VM-ADb diagram](https://github.com/Fantom-foundation/Aida/assets/40288710/05032eb5-8d15-4251-ac80-7735fb20c0b2)
 
 
 ### Options
