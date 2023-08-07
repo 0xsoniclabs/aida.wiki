@@ -1,4 +1,4 @@
-# Aida Stochastic
+# Aida Stochastic SDb
 ## Overview
 This is a stochastic tool for producing random workloads using Markovian Processes for 
  1. fuzzing to increase the test coverage, find unexpected behaviour and bugs, and
@@ -33,16 +33,16 @@ for the details of installing the language compiler on your system.
 TODO
 
 ## Build
-To build the `aida-stochastic` application, run `make aida-stochastic`.
+To build the `aida-stochastic-sdb` application, run `make aida-stochastic-sdb`.
 
 The build process downloads all the needed modules and libraries, you don't need to install these manually.
-The `aida-stochastic` executable application will be created in `/build` folder.
+The `aida-stochastic-sdb` executable application will be created in `/build` folder.
 
 ### Run
 To use Aida Stochastic, execute the compiled binary with the command and flags for the desired operation.
 
 ```shell
-./build/aida-stochastic command [command options] [arguments...]
+./build/aida-stochastic-sdb command [command options] [arguments...]
 ```
 
 | command    | description                                                                        |
@@ -59,7 +59,7 @@ The generate command produces uniform/simple statistics, and an events file is w
 The following command,
 
 ```
-./build/aida-stochastic generate                        # generate a uniform/simple events file
+./build/aida-stochastic-sdb generate                        # generate a uniform/simple events file
 ```
 
 produces an events.json file with uniform parameters.
@@ -82,7 +82,7 @@ an events file is produced that can be converted to a simulation file by the est
 command.  
 
 ```
-./build/aida-stochastic record <blockNumFirst> <blockNumLast>
+./build/aida-stochastic-sdb record <blockNumFirst> <blockNumLast>
 ```
 
 The stochastic record command requires two arguments: `<blockNumFirst> <blockNumLast>`
@@ -115,7 +115,7 @@ Replay performs random walk / does sampling for executing StateDB operations. It
 a simulation file for its execution. 
 
 ```
-./build/aida-stochastic replay <block#> <simulation.json>
+./build/aida-stochastic-sdb replay <block#> <simulation.json>
 ```
 
 The stochastic replay command requires two arguments: `<simulationLength> <simulation.json>`
@@ -159,8 +159,8 @@ On http://localhost:PORT displays:
 * Etc.
 
 ```
-./build/aida-stochastic record <blockNumFirst> <blockNumLast>
-./build/aida-stochastic visualize events.json
+./build/aida-stochastic-sdb record <blockNumFirst> <blockNumLast>
+./build/aida-stochastic-sdb visualize events.json
 ```
 
 The stochastic visualize command requires one argument: `<events.json>`
@@ -179,16 +179,16 @@ visualize:
 
 The following sequence of commands would run the fuzzing for `<block#>` blocks:
 ```
-./build/aida-stochastic generate                        # generate a uniform/simple events file
-./build/aida-stochastic estimate events.json            # generate a simulation file
-./build/aida-stochastic replay <block#> simulation.json # run simulation for <block#> blocks
+./build/aida-stochastic-sdb generate                        # generate a uniform/simple events file
+./build/aida-stochastic-sdb estimate events.json            # generate a simulation file
+./build/aida-stochastic-sdb replay <block#> simulation.json # run simulation for <block#> blocks
 ```
 
 ### Simulating historical data
 
 The following sequence of commands would run the fuzzing for `<block#>` blocks:
 ```
-./build/aida-stochastic record <begin> <end>            # record historical between <begin> and <end> block range and write events file
-./build/aida-stochastic estimate events.json            # generate a simulation file
-./build/aida-stochastic replay <block#> simulation.json # run simulation for <block#> blocks
+./build/aida-stochastic-sdb record <begin> <end>            # record historical between <begin> and <end> block range and write events file
+./build/aida-stochastic-sdb estimate events.json            # generate a simulation file
+./build/aida-stochastic-sdb replay <block#> simulation.json # run simulation for <block#> blocks
 ```
