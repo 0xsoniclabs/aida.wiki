@@ -1,11 +1,11 @@
-# Aida API-Replay
+# Aida RPC ADb
 ## Overview
-**API-Replay** is a command for testing RPC interface inside StateDB. It tests the correctness of the historic data in StateDB, communication between StateDB and VM and the RPC interface itself.
+**Aida RPC ADby** is a command for testing RPC interface inside StateDB. It tests the correctness of the historic data in StateDB, communication between StateDB and VM and the RPC interface itself.
 
 It replays **RPC requests** into the **StateDB** and compares the result with response in record. Any unmatched results are logged and if not specifically turned off with `--continue-on-failure` flag, it will shut down the replay since any inconsistency in data needs to be investigated immediately.
 
 
-ShadowDb can be used with API-Replay - see [ShadowDb documentation](https://github.com/Fantom-foundation/Aida/wiki/ShadowDb) for more details
+ShadowDb can be used with RPC ADb - see [ShadowDb documentation](https://github.com/Fantom-foundation/Aida/wiki/ShadowDb) for more details
 
 As off right now, these are the supported methods for both `eth` and `ftm` namespaces:
 1. getBalance
@@ -14,7 +14,7 @@ As off right now, these are the supported methods for both `eth` and `ftm` names
 4. getCode
 5. getStorageAt
 
-![API-Replay](https://user-images.githubusercontent.com/84449820/234000908-d1108a9f-0b61-448f-8fb8-9feb4cd13a83.png)
+![RPC-ADb](https://user-images.githubusercontent.com/84449820/234000908-d1108a9f-0b61-448f-8fb8-9feb4cd13a83.png)
 
 ## Classification
 TODO
@@ -27,14 +27,14 @@ for the details of installing the language compiler on your system.
 TODO
 
 ## Build
-To build the `aida-api-replay` application, run `make aida-api-replay`.
+To build the `aida-rpc-adb` application, run `make aida-rpc-adb`.
 
 The build process downloads all the needed modules and libraries, you don't need to install these manually.
-The `aida-api-replay` executable application will be created in `/build` folder.
+The `aida-rpc-adb` executable application will be created in `/build` folder.
 
 ## Run
 ```
-./build/aida-apireplay --api-recording path/to/api-recording --db-src path/to/statedb/with/archive --substate-db path/to/substate <blockNumFirst> <blockNumLast>
+./build/aida-rpc-adb --api-recording path/to/api-recording --db-src path/to/statedb/with/archive --substate-db path/to/substate <blockNumFirst> <blockNumLast>
 ```
 executes recorded requests into StateDB with block range between **blockNumFirst-blockNumLast** and compares its results with recorded responses. \
 **Requests need to be in block range of given StateDB otherwise they will not be executed.**
