@@ -1,6 +1,6 @@
-# Aida Substate
+# Aida VM
 ## Overview
-Aida-substate is a tools for simulate a blockchain virtual machine using substate -- a smallest fragment of world state to execute/validate a transaction. It offers an off-the-chain execution environment which allows execution of transactions in isolation.
+Aida-VM is a tools for simulate a blockchain virtual machine using substate -- a smallest fragment of world state to execute/validate a transaction. It offers an off-the-chain execution environment which allows execution of transactions in isolation.
 
 ![image](https://user-images.githubusercontent.com/6135904/235141883-10ec1587-e2ab-4db9-837c-d10309384855.png)
 
@@ -24,16 +24,16 @@ for the details of installing the language compiler on your system.
 TODO
 
 ## Build
-To build the `aida-substate` application, run `make aida-substate`.
+To build the `aida-vm` application, run `make aida-vm`.
 
 The build process downloads all the needed modules and libraries, you don't need to install these manually.
-The `aida-substate` executable application will be created in `/build` folder.
+The `aida-vm` executable application will be created in `/build` folder.
 
 ### Run
-To use Aida Substate, execute the compiled binary with the command and flags for the desired operation.
+To use Aida VM, execute the compiled binary with the command and flags for the desired operation.
 
 ```shell
-./build/aida-substate command [command options] [arguments...]
+./build/aida-vm command [command options] [arguments...]
 ```
 
 | command               | description                                                                     |
@@ -51,9 +51,9 @@ To use Aida Substate, execute the compiled binary with the command and flags for
 ## Replay Command
 Executes full state transitions and check output consistency.
 ```
-./build/aida-substate replay --aida-db /path/to/aida_db  --vm-impl <geth, lfvm> <blockNumFirst> <blockNumLast>
+./build/aida-vm replay --aida-db /path/to/aida_db  --vm-impl <geth, lfvm> <blockNumFirst> <blockNumLast>
 ```
-The substate-cli replay command requires two arguments:
+The aida-vm replay command requires two arguments:
 `<blockNumFirst> <blockNumLast>`
 
 `<blockNumFirst>` and `<blockNumLast>` are the first and
@@ -83,9 +83,9 @@ replay:
 ## GenDeletedAccounts Command
 Executes full state transitions and record suicided accounts.
 ```
-./build/aida-substate gen-deleted-accounts --substate-db /path/to/substate_db  --deletion-db /path/to/deletion_db <blockNumFirst> <blockNumLast>
+./build/aida-vm gen-deleted-accounts --substate-db /path/to/substate_db  --deletion-db /path/to/deletion_db <blockNumFirst> <blockNumLast>
 ```
-The substate-cli gen-deleted-accounts command requires two arguments:
+The aida-vm gen-deleted-accounts command requires two arguments:
 `<blockNumFirst> <blockNumLast>`
 
 `<blockNumFirst>` and `<blockNumLast>` are the first and
@@ -104,7 +104,7 @@ gen-deleted-accounts:
 ## GetStorageUpdateSize Command
 Returns changes in storage size by transactions in the specified block range.
 ```
-./build/aida-substate storage-size --substate-db /path/to/substate_db <blockNumFirst> <blockNumLast>
+./build/aida-vm storage-size --substate-db /path/to/substate_db <blockNumFirst> <blockNumLast>
 ```
 The substate-cli storage-size command requires two arguments:
 `<blockNumFirst> <blockNumLast>`
@@ -126,9 +126,9 @@ storage-size:
 ## GetCode Command
 Write all contracts into a database.
 ```
-./build/aida-substate code --substate-db /path/to/substate_db --db /path/to/contracts_db <blockNumFirst> <blockNumLast>
+./build/aida-vm code --substate-db /path/to/substate_db --db /path/to/contracts_db <blockNumFirst> <blockNumLast>
 ```
-The substate-cli code command requires two arguments:
+The aida-vm code command requires two arguments:
 `<blockNumFirst> <blockNumLast>`
 
 `<blockNumFirst>` and `<blockNumLast>` are the first and
@@ -148,9 +148,9 @@ code:
 ## GetCodeSize Command
 Reports code size and nonce of smart contracts in the specified block range.
 ```
-./build/aida-substate code-size --substate-db /path/to/substate_db <blockNumFirst> <blockNumLast>
+./build/aida-vm code-size --substate-db /path/to/substate_db <blockNumFirst> <blockNumLast>
 ```
-The substate-cli code-size command requires two arguments:
+The aida-vm code-size command requires two arguments:
 `<blockNumFirst> <blockNumLast>`
 
 `<blockNumFirst>` and `<blockNumLast>` are the first and
@@ -169,9 +169,9 @@ code-size:
 ## SubstateDump Command
 Returns content in substates in json format.
 ```
-./build/aida-substate dump --substate-db /path/to/substate_db <blockNumFirst> <blockNumLast>
+./build/aida-vm dump --substate-db /path/to/substate_db <blockNumFirst> <blockNumLast>
 ```
-The substate-cli dump command requires two arguments:
+The aida-vm dump command requires two arguments:
 `<blockNumFirst> <blockNumLast>`
 
 `<blockNumFirst>` and `<blockNumLast>` are the first and
@@ -187,9 +187,9 @@ dump:
 ## GetAddressStats Command
 Computes usage statistics of addresses.
 ```
-./build/aida-substate address-stats --substate-db /path/to/substate_db <blockNumFirst> <blockNumLast>
+./build/aida-vm address-stats --substate-db /path/to/substate_db <blockNumFirst> <blockNumLast>
 ```
-The substate-cli address-stats command requires two arguments:
+The aida-vm address-stats command requires two arguments:
 `<blockNumFirst> <blockNumLast>`
 
 `<blockNumFirst>` and `<blockNumLast>` are the first and
@@ -208,9 +208,9 @@ address-stats:
 ## GetKeyStats Command
 Computes usage statistics of accessed storage keys.
 ```
-./build/aida-substate key-stats --substate-db /path/to/substate_db <blockNumFirst> <blockNumLast>
+./build/aida-vm key-stats --substate-db /path/to/substate_db <blockNumFirst> <blockNumLast>
 ```
-The substate-cli key-stats command requires two arguments:
+The aida-vm key-stats command requires two arguments:
 `<blockNumFirst> <blockNumLast>`
 
 `<blockNumFirst>` and `<blockNumLast>` are the first and
@@ -230,9 +230,9 @@ key-stats:
 ## GetLocationStats Command
 Computes usage statistics of accessed storage locations.
 ```
-./build/aida-substate location-stats --substate-db /path/to/substate_db <blockNumFirst> <blockNumLast>
+./build/aida-vm location-stats --substate-db /path/to/substate_db <blockNumFirst> <blockNumLast>
 ```
-The substate-cli key-stats command requires two arguments:
+The aida-vm key-stats command requires two arguments:
 `<blockNumFirst> <blockNumLast>`
 
 `<blockNumFirst>` and `<blockNumLast>` are the first and
