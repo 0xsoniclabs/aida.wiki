@@ -1,8 +1,8 @@
-# Aida Worldstate
+# Util Worldstate
 ## Overview
-The purpose of the Aida Worldstate is to build and transfer a minimal world state snapshot
+The purpose of the Util Worldstate is to build and transfer a minimal world state snapshot
 between synced Fantom Opera node database and a target client sub-system.
-The Aida Worldstate uses an intermediate database with condensed EVM state to support
+The Util Worldstate uses an intermediate database with condensed EVM state to support
 alternative client subsystems execution, profiling, and testing. It should not be seen
 as a target client database.
 
@@ -15,16 +15,16 @@ for the details of installing the language compiler on your system.
 TODO
 
 ## Build
-To build the `aida-worldstate` application, run `make aida-worldstate`.
+To build the `util-worldstate` application, run `make util-worldstate`.
 
 The build process downloads all the needed modules and libraries, you don't need to install these manually.
-The `aida-worldstate` executable application will be created in `/build` folder.
+The `util-worldstate` executable application will be created in `/build` folder.
 
 ### Run
-To use Aida Worldstate, execute the compiled binary with the command and flags for the desired operation.
+To use Util Worldstate, execute the compiled binary with the command and flags for the desired operation.
 
 ```shell
-./build/aida-worldstate [global options] command [command options] [arguments...]
+./build/util-worldstate [global options] command [command options] [arguments...]
 ```
 
 | command      | description                                                        |
@@ -49,7 +49,7 @@ GLOBAL:
 Provides information and management function for individual accounts in state dump database.
 
 ```shell
-./build/aida-worldstate --world-state path/to/world_state account subcommand [subcommand options]
+./build/util-worldstate --world-state path/to/world_state account subcommand [subcommand options]
 ```
 
 ### Available subcommands
@@ -123,7 +123,7 @@ address subcommand:
 ## Clone Command
 Creates a clone of the world state dump database.
 ```
-./build/aida-worldstate --world-state path/to/world_state clone --target-db path/to/target_db
+./build/util-worldstate --world-state path/to/world_state clone --target-db path/to/target_db
 ```
 
 ### Options
@@ -135,7 +135,7 @@ clone:
 ## CompareState Command
 Compares given snapshot database against target snapshot database.
 ```
-./build/aida-worldstate --world-state path/to/world_state compare --target-db path/to/target_db
+./build/util-worldstate --world-state path/to/world_state compare --target-db path/to/target_db
 ```
 
 ### Options
@@ -147,7 +147,7 @@ compare:
 ## DumpState Command
 Extracts world state MPT trie at given root from input database into state snapshot output database.
 ```
-./build/aida-worldstate --world-state path/to/world_state dump
+./build/util-worldstate --world-state path/to/world_state dump
 ```
 
 The dump creates a snapshot of all accounts state (including contracts) exporting:
@@ -171,7 +171,7 @@ dump:
 ## EvolveState Command
 Evolves world state snapshot database into selected target block.
 ```
-./build/aida-worldstate --world-state path/to/world_state evolve --substate-db path/to/substate_db
+./build/util-worldstate --world-state path/to/world_state evolve --substate-db path/to/substate_db
 ```
 
 ### Options
@@ -186,7 +186,7 @@ evolve:
 ## Root Command
 Searches opera database for root hash for supplied block number.
 ```
-./build/aida-worldstate --world-state path/to/world_state root
+./build/util-worldstate --world-state path/to/world_state root
 ```
 
 ### Options
@@ -201,11 +201,11 @@ root:
 ## Info Command
 Looks up current block number of database. Retrieves basic info about snapshot database.
 ```
-./build/aida-worldstate --world-state path/to/world_state info
+./build/util-worldstate --world-state path/to/world_state info
 ```
 
 ## Version Command
 Provides information about the application version and build details.
 ```
-./build/aida-worldstate --world-state path/to/world_state version
+./build/util-worldstate --world-state path/to/world_state version
 ```
