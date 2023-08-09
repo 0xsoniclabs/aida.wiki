@@ -89,8 +89,8 @@ Creates clone of aida-db for desired block range
 ### Options
 ```
 clone:
-    --aida-db     set substate, updateset and deleted accounts directory
-    --target-db   path to the target database
+    --aida-db     path to existing AidaDb
+    --target-db   path to a new CloneDb that is going to be created
     --compact     compact target database
     --validate    enables validation
     --log         level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
@@ -102,15 +102,14 @@ Autogen generates aida-db patches and handles second opera for event generation.
 ### Options
 ```
 autogen:
-    --aida-db   set substate, updateset and deleted accounts directory
+    --aida-db   path where AidaDb is going to be saved
     --chainid   choose chain id
-    --db        path to the database
+    --db        path where OperaDb is going to be saved
     --compact   compact target database
-    --genesis   does not stop the program when results do not match.
+    --genesis   path to genesis
     --db-tmp    sets the temporary directory where to place DB data; uses system default if empty
     --cache     cache limit
-    --datadir   opera datadir directory
-    --output    output path
+    --output    output path (where patches are going to get saved)
     --log       level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 ```
 
