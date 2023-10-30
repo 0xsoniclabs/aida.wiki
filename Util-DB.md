@@ -4,6 +4,9 @@ Is a util tool to update, manage and generate AidaDb.
 
 <img width="1334" alt="aida-db" src="https://github.com/Fantom-foundation/Aida/assets/40288710/659b26af-83e6-4b20-b34f-445ff5e1c886">
 
+## AidaDb
+AidaDb contains Substates, Update sets, Deleted accounts and State Hashes.
+
 ## Classification
 TODO
 
@@ -12,9 +15,7 @@ You need a configured Go language environment to build the CLI application.
 Please check the [Go documentation](https://go.dev)
 for the details of installing the language compiler on your system.
 
-As of right now (July 17. 2023), AidaDb from block `4564026` to block `64389756` requires ~700Gb of free space.
-
-TODO
+As of right now (July 17. 2023), AidaDb from block `0` to block `67884823` requires ~860Gb of free space.
 
 ## Build
 To build the `util-db` application, run `make util-db`.
@@ -23,7 +24,7 @@ Easiest way to download latest AidaDb is to use `update` tool like this:
 ```shell
 ./build/util-db update --aida-db /path/to/future/aida-db --db-tmp /path/to/tmp --chainid 250
 ```
-Note that you need around 700 Gb of free space for whole Db
+Note that you need around 860 Gb of free space for whole Db
 
 The build process downloads all the needed modules and libraries, you don't need to install these manually.
 The `util-db` executable application will be created in `/build` folder.
@@ -53,8 +54,8 @@ The stats command requires one argument: `<blockNunLast>` - the last block of ai
 |------------|--------------------------------------------------------------------------------------------------------------|
 | all        | List of all records in AidaDb                                                                                |
 | del-acc    | Prints info about given deleted account in AidaDb. Requires arguments `<firstBlockNum>` and `<lastBlockNum>` |
-
-
+| info       | Prints information about AidaDb                                                                              |
+ 
 ### All subcommand
 List of all records in AidaDb.
 
@@ -62,7 +63,6 @@ List of all records in AidaDb.
 ```
 all subcommand:
     --aida-db   set substate, updateset and deleted accounts directory
-    --account   wanted account
     --log       level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 ```
 
@@ -79,6 +79,7 @@ last block of the inclusive range of blocks.
 ```
 del-acc subcommand:
     --aida-db   set substate, updateset and deleted accounts directory
+    --account   wanted account
     --detailed  prints detailed info with how many records is in each prefix
     --log       level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
 ```
@@ -139,7 +140,26 @@ Creates target aida-db by merging source databases from arguments: `<db1> [<db2>
 ```
 merge:
     --aida-db           set substate, updateset and deleted accounts directory
-    --delete-source-d   delete source databases while merging into one database
+    --delete-source-dbs   delete source databases while merging into one database
     --compact           compact target database
     --log               level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
+```
+
+
+## Info Command
+Prints info about target aida-db.
+
+### Available subcommands
+| subcommand | description                                                                                                  |
+|------------|--------------------------------------------------------------------------------------------------------------|
+| metadata   | Prints all AidaDb metadata.                                                                                  |
+| del-acc    | Prints info about given deleted account in AidaDb. Requires arguments `<firstBlockNum>` and `<lastBlockNum>` |
+| count      | Prints count of records                                                                                      |
+| db-hash    | Prints db-hash (md5) inside AidaDb. If this value is not present in metadata it iterates through all of data | 
+| state-hash | Prints state hash for given block number. Requires `<blockNumber>` as an argument                            |
+
+### Options
+```
+info:
+    --aida-db           set substate, updateset and deleted accounts directory
 ```
