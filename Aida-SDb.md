@@ -65,7 +65,7 @@ To use Aida SDb, execute the compiled binary with the command and flags for the 
 Captures and records StateDB operations while processing blocks
 
 ```
-./build/aida-sdb record --aida-db /path/to/aida_db --tracedir /path/to/output <blockNumFirst> <blockNumLast>
+./build/aida-sdb record --aida-db /path/to/aida_db --trace-file /path/to/output <blockNumFirst> <blockNumLast>
 ```
 
 <img width="1529" alt="record" src="https://github.com/Fantom-foundation/Aida/assets/40288710/f8d01a54-ff1f-4c4a-a4ad-92b4daaa8a0f">
