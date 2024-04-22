@@ -16,11 +16,11 @@ Each tools name contains the tested infrastructure ie. `aida-vm-sdb` tests both 
 
 Here is the list of tools performing tests and obtaining metrics: 
  - [`aida-vm-sdb`](Aida-VM-SDb) Set of profiling/replay tools using the Substates.
- - [`aida-sdb`](Aida-Trace) A profiling/replay system for tracing StateDB operations and executing the traces on a StateDB database in isoloation.
- - [`aida-vm`](Aida-RunVM) A tool that tests the world-state evolution of a virtual and its StateDB database.
- - [`aida-vm-adb`](Aida-RunArchive) A tool that tests the world-state evolution for an ArchiveDB.  
- - [`aida-sdb-stochastic`](Aida-Stochastic) A tool that uses statistical methods for mimicking real-world workloads for extrapolation and fuzzing.
+ - [`aida-sdb`](Aida-SDb) A profiling/replay system for tracing StateDB operations and executing the traces on a StateDB database in isoloation.
+ - [`aida-vm`](Aida-VM) A tool that tests the world-state evolution of a virtual and its StateDB database.
+ - [`aida-vm-adb`](Aida-VM-ADb) A tool that tests the world-state evolution for an ArchiveDB.  
+ - [`aida-sdb-stochastic`](Aida-Stochastic-SDb) A tool that uses statistical methods for mimicking real-world workloads for extrapolation and fuzzing.
 
 Here is the list of generator tools producing the TestDB:
- - [`util-db`](Aida-DBmerger) Set of tools to manipulate with the TestDB. 
- - [`util-updateset`](Aida-Updateset) A tool for generating the update sets for priming the world state at any arbitrary height.
+ - [`util-db`](Util-DB) Set of tools to manipulate with the TestDB. 
+ - [`util-updateset`](Util-Updateset) A tool for generating the update sets for priming the world state at any arbitrary height.
