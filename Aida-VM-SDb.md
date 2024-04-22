@@ -35,9 +35,15 @@ The `aida-vm-sdb` executable application will be created in `/build` folder.
 
 ## Run
 ```
-./build/aida-vm-sdb --aida-db path/to/aida-db --db-impl <geth/carmen/memory> --vm-impl <geth, lfvm> <blockNumFirst> <blockNumLast>
+./build/aida-vm-sdb [command options] [arguments...]
 ```
-This command performs block processing of the specified block range (inclusive). The initial StateDB is primed using substate from `--aida-db`. During block processing, a transaction calls a virtual machine which issues a series of StateDB operations to a selected storage system.
+
+### Validation run
+Executes full state transitions and check output consistency.
+```
+./build/aida-vm-sdb --aida-db path/to/aida-db --db-tmp path/to/newly/created/statedb --vm-impl <geth, lfvm> --validate-tx --db-impl  <geth, carmen> <blockNumFirst> <blockNumLast>
+```
+This command performs block processing of the specified block range (inclusive). The initial StateDB is primed using substate from `--aida-db`. During block processing, a transaction calls a virtual machine which issues a series of StateDB operations to a selected storage system validating the state after each transaction.
 
 ### Options
 ```
