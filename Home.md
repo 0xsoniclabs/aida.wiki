@@ -15,7 +15,7 @@ with additional data. For this purpose, we have various generative tools. After 
 Each tools name contains the tested infrastructure ie. `aida-vm-sdb` tests both Virtual Machine and StateDB.
 
 Here is the list of tools performing tests and obtaining metrics: 
- - [`aida-vm-sdb`](Aida-Substate) Set of profiling/replay tools using the Substates.
+ - [`aida-vm-sdb`](Aida VM SDb) Set of profiling/replay tools using the Substates.
  - [`aida-sdb`](Aida-Trace) A profiling/replay system for tracing StateDB operations and executing the traces on a StateDB database in isoloation.
  - [`aida-vm`](Aida-RunVM) A tool that tests the world-state evolution of a virtual and its StateDB database.
  - [`aida-vm-adb`](Aida-RunArchive) A tool that tests the world-state evolution for an ArchiveDB.  
