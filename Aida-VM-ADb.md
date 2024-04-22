@@ -35,7 +35,7 @@ Executes full state transitions and check output consistency.
 ```
 ./build/aida-vm-adb --aida-db path/to/aida-db --db-src path/to/statedb/with/archive --vm-impl <geth, lfvm> --validate-tx <blockNumFirst> <blockNumLast>
 ```
-executes transactions from block `<blockNumFirst>` to `<blockNumLast>` using the historic data in the provided archive. Each transaction loads the historic state of its block and executes the transaction on it in read-only mode.
+executes transactions from block `<blockNumFirst>` to `<blockNumLast>` using the historic data in the provided archive validating the state after each transaction. Each transaction loads the historic state of its block and executes the transaction on it in read-only mode.
 
 ![VM-ADb diagram](https://github.com/Fantom-foundation/Aida/assets/40288710/05032eb5-8d15-4251-ac80-7735fb20c0b2)
 
