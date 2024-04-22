@@ -1,6 +1,6 @@
 # Aida VM
 ## Overview
-Aida-VM is a tools for simulate a blockchain virtual machine using substate -- a smallest fragment of world state to execute/validate a transaction. It offers an off-the-chain execution environment which allows execution of transactions in isolation.
+Aida-VM is a tool for simulating the blockchain virtual machine using substate -- a smallest fragment of world state to execute/validate a transaction. It offers an off-the-chain execution environment which allows execution of transactions in an isolation.
 
 ![image](https://user-images.githubusercontent.com/6135904/235141883-10ec1587-e2ab-4db9-837c-d10309384855.png)
 
@@ -33,25 +33,13 @@ The `aida-vm` executable application will be created in `/build` folder.
 To use Aida VM, execute the compiled binary with the command and flags for the desired operation.
 
 ```shell
-./build/aida-vm command [command options] [arguments...]
+./build/aida-vm [command options] [arguments...]
 ```
-
-| command               | description                                                                     |
-|-----------------------|---------------------------------------------------------------------------------|
-| replay                | Executes full state transitions and checks output consistency                   |
-| gen-deleted-accounts  | Executes full state transitions and records suicided accounts                   |
-| storage-size          | Returns the change in storage size by transactions in the specified block range |
-| code                  | Write all contracts into a database                                             |
-| code-size             | Reports code size and nonce of smart contracts in the specified block range     |
-| dump                  | Returns content in substates in json format                                     |
-| address-stats         | Computes usage statistics of addresses                                          |
-| key-stats             | Computes usage statistics of accessed storage keys                              |
-| location-stats        | Computes usage statistics of accessed storage locations                         |
 
 ## Replay Command
 Executes full state transitions and check output consistency.
 ```
-./build/aida-vm replay --aida-db /path/to/aida_db  --vm-impl <geth, lfvm> <blockNumFirst> <blockNumLast>
+./build/aida-vm replay --aida-db /path/to/aida_db  --vm-impl <geth, lfvm> --validate-tx <blockNumFirst> <blockNumLast>
 ```
 The aida-vm replay command requires two arguments:
 `<blockNumFirst> <blockNumLast>`
@@ -62,22 +50,19 @@ last block of the inclusive range of blocks to replay transactions.
 ### Options
 ```
 replay:
-    --chainid                ChainID for replayer (default: 250)
-    --profiling-call        enable profiling for EVM call
-    --micro-profiling       enable micro-profiling of EVM
-    --basic-block-profiling enable profiling of basic block
-    --profiling-db-name     set a database name for storing micro-profiling results (default: "./profiling.db")
-    --buffer-size           set a buffer size for profiling channel (default: 100000)
-    --vm-impl               select between `geth` and `lfvm` (default: "geth")
-    --only-successful       only runs transactions that have been successful
-    --cpu-profile           records a CPU profile for the replay to be inspected using `pprof`
-    --db-impl               select state DB implementation (default: "geth")
-    --workers               number of worker threads that execute in parallel (default: 4)
-    --skip-transfer-txs     skip executing transactions that only transfer ETH
-    --skip-call-txs         skip executing CALL transactions to accounts with contract bytecode
-    --skip-create-txs       skip executing CREATE transactions
-    --substate-db           data directory for substate recorder/replayer
-    --log                   level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
+   --aida-db value          set substate, updateset and deleted accounts directory
+   --workers value          Number of worker threads that execute in parallel (default: 4)
+   --vm-impl value          select VM implementation (default: "geth")
+   --validate-tx            enables validation after transaction processing (default: false)
+   --chainid value          ChainID for replayer (default: 0)
+   --buffer-size value      set a buffer size for profiling channel (default: 100000)
+   --cpu-profile value      enables CPU profiling
+   --diagnostic-port value  enable hosting of a realtime diagnostic server by providing a port (default: 0)
+   --log value, -l value    Level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO) (default: "info")
+   --err-logging value      defines path to error-log-file where any PROCESSING error is recorded
+   --db-impl value          select state DB implementation ("memory" or "off-the-chain")
+   --db-logging value       sets path to file for db-logging output
+   --help, -h               show help
 ```
 
 ## GenDeletedAccounts Command
