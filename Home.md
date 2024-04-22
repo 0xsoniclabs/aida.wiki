@@ -12,14 +12,15 @@ The recorders are extended clients that store as a side-effect of their executio
 various key/value stores and files. After observing the execution with the recorder tools, we may need to amend the testDB 
 with additional data. For this purpose, we have various generative tools. After the testDB is constructed, the block processing can be isolated via replayers.
 
+Each tools name contains the tested infrastructure ie. `aida-vm-sdb` tests both Virtual Machine and StateDB.
+
 Here is the list of tools performing tests and obtaining metrics: 
- - [`aida-substate`](Aida-Substate) A profiling/replay tools using the SubstateDB
- - [`aida-trace`](Aida-Trace) A profiling/replay system for tracing StateDB operations and executing the traces on a StateDB database in isoloation.
- - [`aida-runvm`](Aida-RunVM) A tool that tests the world-state evolution of a virtual and its StateDB database.
- - [`aida-runarchive`](Aida-RunArchive) A tool that tests the world-state evolution for an ArchiveDB.  
- - [`aida-stochastic`](Aida-Stochastic) A tool that uses statistical methods for mimicking real-world workloads for extrapolation and fuzzing.
+ - [`aida-vm-sdb`](Aida-Substate) Set of profiling/replay tools using the Substates.
+ - [`aida-sdb`](Aida-Trace) A profiling/replay system for tracing StateDB operations and executing the traces on a StateDB database in isoloation.
+ - [`aida-vm`](Aida-RunVM) A tool that tests the world-state evolution of a virtual and its StateDB database.
+ - [`aida-vm-adb`](Aida-RunArchive) A tool that tests the world-state evolution for an ArchiveDB.  
+ - [`aida-sdb-stochastic`](Aida-Stochastic) A tool that uses statistical methods for mimicking real-world workloads for extrapolation and fuzzing.
 
 Here is the list of generator tools producing the TestDB:
- - [`aida-dbmerger`](Aida-DBmerger) A tool for generating the TestDB. 
- - [`aida-worldstate`](Aida-Worldstate) A tool for generating the world-state for the first 4.5M blocks (legacy issues due to old Lachesis client and lack of block-processing of the first 4.5M blocks)
- - [`aida-updateset`](Aida-Updateset) A tool for generating the update sets for priming the world state at any arbitrary height.
+ - [`util-db`](Aida-DBmerger) Set of tools to manipulate with the TestDB. 
+ - [`util-updateset`](Aida-Updateset) A tool for generating the update sets for priming the world state at any arbitrary height.
