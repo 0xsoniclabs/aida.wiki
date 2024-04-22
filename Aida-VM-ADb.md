@@ -27,7 +27,13 @@ The `aida-vm-adb` executable application will be created in `/build` folder.
 
 ## Run
 ```
-./build/aida-vm-adb --substate-db path/to/substatedb --db-src path/to/statedb/with/archive <blockNumFirst> <blockNumLast>
+./build/aida-vm-adb [command options] [arguments...]
+```
+
+### Validation run
+Executes full state transitions and check output consistency.
+```
+./build/aida-vm-adb --aida-db path/to/aida-db --db-src path/to/statedb/with/archive --vm-impl <geth, lfvm> --validate-tx <blockNumFirst> <blockNumLast>
 ```
 executes transactions from block `<blockNumFirst>` to `<blockNumLast>` using the historic data in the provided archive. Each transaction loads the historic state of its block and executes the transaction on it in read-only mode.
 
@@ -37,14 +43,17 @@ executes transactions from block `<blockNumFirst>` to `<blockNumLast>` using the
 ### Options
 ```
 GLOBAL:
-    --cpu-profile   records a CPU profile for the replay to be inspected using `pprof`
-    --chainid       sets the chain-id (useful if recording from testnet) (default: 250 (mainnet))
-    --aida-db       set substate, updateset and deleted accounts directory
-    --db-src        sets the directory contains source state DB data
-    --validate-tx   validate the effects of each transaction
-    --shadow-db use this flag when using an existing ShadowDb
-    --vm-impl       select between `geth` and `lfvm` (default: "geth")
-    --workers       number of worker threads that execute in parallel (default: 4)
-    --substate-db   sets directory containing substate database (default: `./substate.fantom`)
-    --log           level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
+   --validate-tx           enables validation after transaction processing (default: false)
+   --workers value         Number of worker threads that execute in parallel (default: 4)
+   --cpu-profile value     enables CPU profiling
+   --chainid value         ChainID for replayer (default: 0)
+   --log value, -l value   Level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO) (default: "info")
+   --db-logging value      sets path to file for db-logging output
+   --track-progress        enables track progress logging (default: false)
+   --no-heartbeat-logging  disables heartbeat logging (default: false)
+   --err-logging value     defines path to error-log-file where any PROCESSING error is recorded
+   --aida-db value         set substate, updateset and deleted accounts directory
+   --db-src value          sets the directory contains source state DB data
+   --shadow-db             use this flag when using an existing ShadowDb (default: false)
+   --vm-impl value         select VM implementation (default: "geth")
 ```
