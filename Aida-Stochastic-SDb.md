@@ -30,8 +30,6 @@ You need a configured Go language environment to build the CLI application.
 Please check the [Go documentation](https://go.dev)
 for the details of installing the language compiler on your system.
 
-TODO
-
 ## Build
 To build the `aida-stochastic-sdb` application, run `make aida-stochastic-sdb`.
 
@@ -56,7 +54,7 @@ To use Aida Stochastic, execute the compiled binary with the command and flags f
 ## Generate Command
 The generate command produces uniform/simple statistics, and an events file is written.
 
-The following command,
+The following command
 
 ```
 ./build/aida-stochastic-sdb generate                        # generate a uniform/simple events file
