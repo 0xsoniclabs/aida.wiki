@@ -31,7 +31,6 @@ The `util-db` executable application will be created in `/build` folder.
 ./build/util-db command [command options] [arguments...]
 ```
 
-
 | command   | description                                                 |
 |-----------|-------------------------------------------------------------|
 | clone     | Used for creation of standalone subset of aida-db or patch  |
@@ -48,7 +47,6 @@ The `util-db` executable application will be created in `/build` folder.
 ```
 ./build/util-db clone command [command options] [arguments...]
 ```
-
 
 | command      | description                                                                 |
 |--------------|-----------------------------------------------------------------------------|
@@ -75,7 +73,6 @@ The `util-db` executable application will be created in `/build` folder.
 ```
 ./build/util-db generate command [command options] [arguments...]
 ```
-
 
 | command           | description                                                                    |
 |-------------------|--------------------------------------------------------------------------------|
