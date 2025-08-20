@@ -2,7 +2,8 @@
 ## Overview
 Aida-VM-SDb is a tool for simulating the blockchain transaction execution using substate - a smallest fragment of world state to execute/validate a transaction. Transactions are ran through the EVM testing the Virtual Machine and StateDB.
 
-![VM-SDb](https://github.com/Fantom-foundation/Aida/assets/40288710/93ca0824-f2cf-4743-ab88-9f72c38f42e8)
+<img width="1067" height="437" alt="241734090-93ca0824-f2cf-4743-ab88-9f72c38f42e8" src="https://github.com/user-attachments/assets/2f2cd520-701d-4a0a-9693-915815a42658" />
+
 
 ## Classification
 * System Under Test
@@ -24,6 +25,7 @@ Aida-VM-SDb is a tool for simulating the blockchain transaction execution using 
 You need a configured Go language environment to build the CLI application.
 Please check the [Go documentation](https://go.dev)
 for the details of installing the language compiler on your system.
+You will also need an existing AidaDb with Substate (and with Update set if priming is used).
 
 TODO
 
