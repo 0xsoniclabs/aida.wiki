@@ -36,7 +36,7 @@ Executes full state transitions and check output consistency.
 ```
 executes transactions from block `<blockNumFirst>` to `<blockNumLast>` using the historic data in the provided archive validating the state after each transaction. Each transaction loads the historic state of its block and executes the transaction on it in read-only mode.
 
-<img width="1412" height="500" alt="240165277-05032eb5-8d15-4251-ac80-7735fb20c0b2" src="https://github.com/user-attachments/assets/32290cfb-5023-411b-a421-e812d741b139" />
+<img width="1412" height="480" alt="240165277-05032eb5-8d15-4251-ac80-7735fb20c0b2" src="https://github.com/user-attachments/assets/32290cfb-5023-411b-a421-e812d741b139" />
 
 
 ### Options
