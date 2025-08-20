@@ -39,8 +39,6 @@ You need a configured Go language environment to build the CLI application.
 Please check the [Go documentation](https://go.dev)
 for the details of installing the language compiler on your system.
 
-TODO
-
 ## Build
 To build the `aida-sdb` application, run `make aida-sdb`.
 
