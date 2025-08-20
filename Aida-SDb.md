@@ -66,7 +66,7 @@ Captures and records StateDB operations while processing blocks
 ./build/aida-sdb record --aida-db /path/to/aida_db --trace-file /path/to/output <blockNumFirst> <blockNumLast>
 ```
 
-<img width="1224" height="513" alt="240543649-f8d01a54-ff1f-4c4a-a4ad-92b4daaa8a0f" src="https://github.com/user-attachments/assets/d3dccff1-0d40-4d33-8ef6-8a9970db245a" />
+<img width="1224" height="550" alt="240543649-f8d01a54-ff1f-4c4a-a4ad-92b4daaa8a0f" src="https://github.com/user-attachments/assets/d3dccff1-0d40-4d33-8ef6-8a9970db245a" />
 
 
 This command simulates transaction execution from block `<blockNumFirst>` to (and including) block `<blockNumLast>` using [substate](https://github.com/Fantom-foundation/Substate). Storage operations executed during transaction processing are recorded into a compressed file format.
@@ -95,7 +95,7 @@ Executes storage trace
 ./build/aida-sdb replay --aida-db /path/to/aida-db --trace-file /path/to/trace_file <blockNumFirst> <blockNumLast>
 ```
 
-<img width="1344" height="483" alt="240543900-bd922eb5-c8cb-4beb-8506-4cc0263a0882" src="https://github.com/user-attachments/assets/68f246df-5f36-4421-94b0-64644aa0dfc4" />
+<img width="1344" height="430" alt="240543900-bd922eb5-c8cb-4beb-8506-4cc0263a0882" src="https://github.com/user-attachments/assets/68f246df-5f36-4421-94b0-64644aa0dfc4" />
 
 
 This command reads the recorded traces and re-executes state operations from block `<blockNumFirst>` to `<blockNumLast>`. The tool initializes stateDB with accounts in the world state from option `--aida-db`. The storage operations are executed and update the stateDB sequentially in the order they were recorded.
