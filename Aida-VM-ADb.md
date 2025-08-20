@@ -16,7 +16,7 @@ Aida-VM-ADb is a tool for simulating the blockchain transaction execution using 
 You need a configured Go language environment to build the CLI application.
 Please check the [Go documentation](https://go.dev)
 for the details of installing the language compiler on your system.
-You will also need an existing StateDB with Archive.
+You will also need an existing AidaDb with Substate and StateDB with Archive.
 
 ## Build
 To build the `aida-vm-adb` application, run `make aida-vm-adb`.
