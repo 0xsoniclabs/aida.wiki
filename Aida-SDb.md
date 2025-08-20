@@ -66,7 +66,7 @@ Captures and records StateDB operations while processing blocks
 ./build/aida-sdb record --aida-db /path/to/aida_db --trace-file /path/to/output <blockNumFirst> <blockNumLast>
 ```
 
-<img width="1224" height="550" alt="240543649-f8d01a54-ff1f-4c4a-a4ad-92b4daaa8a0f" src="https://github.com/user-attachments/assets/d3dccff1-0d40-4d33-8ef6-8a9970db245a" />
+<img width="1224" height="535" alt="240543649-f8d01a54-ff1f-4c4a-a4ad-92b4daaa8a0f" src="https://github.com/user-attachments/assets/d3dccff1-0d40-4d33-8ef6-8a9970db245a" />
 
 
 This command simulates transaction execution from block `<blockNumFirst>` to (and including) block `<blockNumLast>` using [substate](https://github.com/Fantom-foundation/Substate). Storage operations executed during transaction processing are recorded into a compressed file format.
