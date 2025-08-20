@@ -49,19 +49,27 @@ executes recorded requests into StateDB with block range between **blockNumFirst
 ### Options
 ```
 GLOBAL:
-    --aida-db               path to aidaDb
-    --api-recording         path to file with recordings
-    --shadow-db             enable shadowDb
-    --continue-on-failure   does not stop the program when results do not match.
-    --db-src                path to StateDB with archive
-    --db-logging            add detailed logging of db
-    --log                   level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
-    --log-to-file           enables logging any data mismatch into a file
-    --log-file-dir          sets dir where log file is going to be saved; default: /var/opera/Aida/logs
-    --vm-impl               select VM implementation
-    --workers               number of worker threads that execute in parallel (default: 4)
-    --trace                 enable tracing
-    --trace-debug           enable debug output for tracing
-    --trace-file            set storage trace's output directory
+   --rpc-recording value, -r value  Path to source file with recorded API data
+   --workers value, -w value        determines number of workers (default: 4)
+   --vm-impl value                  select VM implementation (default: "geth")
+   --log value, -l value            Level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO) (default: "info")
+   --chainid value                  ChainID for replayer (default: 0)
+   --continue-on-failure            continue execute after validation failure detected (default: false)
+   --validate                       enables all validations (default: false)
+   --no-heartbeat-logging           disables heartbeat logging (default: false)
+   --err-logging value              defines path to error-log-file where any PROCESSING error is recorded
+   --track-progress                 enables track progress logging (default: false)
+   --register-run value             When enabled, register results/metadata to an external service.
+   --overwrite-run-id value         Use provided run id instead of auto-generating run id
+   --shadow-db                      use this flag when using an existing ShadowDb (default: false)
+   --db-src value                   sets the directory contains source state DB data
+   --db-logging value               sets path to file for db-logging output
+   --trace                          enable tracing (default: false)
+   --trace-file value               set storage trace's output directory (default: "./")
+   --trace-debug                    enable debug output for tracing (default: false)
+   --cpu-profile value              enables CPU profiling
+   --memory-profile value           enables memory allocation profiling
+   --profile                        enable profiling (default: false)
+   --profile-file value             output file containing profiling data
 ```
 
