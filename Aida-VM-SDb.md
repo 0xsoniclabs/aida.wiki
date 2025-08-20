@@ -2,8 +2,6 @@
 ## Overview
 Aida-VM-SDb is a tool for simulating the blockchain transaction execution using substate - a smallest fragment of world state to execute/validate a transaction. Transactions are ran through the EVM testing the Virtual Machine and StateDB.
 
-<img width="855" height="330" alt="241734090-93ca0824-f2cf-4743-ab88-9f72c38f42e8" src="https://github.com/user-attachments/assets/2f2cd520-701d-4a0a-9693-915815a42658" />
-
 
 ## Classification
 * System Under Test
@@ -25,7 +23,8 @@ Aida-VM-SDb is a tool for simulating the blockchain transaction execution using 
 You need a configured Go language environment to build the CLI application.
 Please check the [Go documentation](https://go.dev)
 for the details of installing the language compiler on your system.
-You will also need an existing AidaDb with Substate (and with Update set if priming is used).
+For Substate command, you will also need an existing AidaDb with Substate (and with Update set if priming is used).
+For ethereum-test command, you will also need [ethereum-test repo](https://github.com/ethereum/tests/tree/08b5fe38c23c3ea4f88af93e10fbf03b715414f7/GeneralStateTests).
 
 TODO
 
@@ -37,15 +36,42 @@ The `aida-vm-sdb` executable application will be created in `/build` folder.
 
 ## Run
 ```
-./build/aida-vm-sdb [command options] [arguments...]
+./build/aida-vm-sdb command [command options] [arguments...]
 ```
 
-### Validation run
-Executes full state transitions and check output consistency.
+
+| command           | description                                                                     |
+|-------------------|---------------------------------------------------------------------------------|
+| substate          | Iterates over substates that are executed into a StateDb                        |
+| ethereum-test     | Execute ethereum tests                                                          |
+| tx-generator      | Generates transactions for specified block range and executes them over StateDb |
+| compare-log       | Compares storage debug log between record and replay                            |
+
+## Aida-VM-SDb Substate Command
+Simulates block processing by replaying transactions one by one using Substates.
+
 ```
-./build/aida-vm-sdb --aida-db path/to/aida-db --db-tmp /path/to/own/tmp/dir --vm-impl <geth, lfvm> --validate-tx --db-impl  <geth, carmen> <blockNumFirst> <blockNumLast>
+./build/aida-vm-sdb substate --aida-db /path/to/aida-db --db-tmp /path/to/own/tmp/dir --vm-impl <geth, lfvm> --validate-tx --db-impl  <geth, carmen> <blockNumFirst> <blockNumLast>
 ```
+
+<img width="855" height="330" alt="241734090-93ca0824-f2cf-4743-ab88-9f72c38f42e8" src="https://github.com/user-attachments/assets/2f2cd520-701d-4a0a-9693-915815a42658" />
+
 This command performs block processing of the specified block range (inclusive). The initial StateDB is primed using substate from `--aida-db`. During block processing, a transaction calls a virtual machine which issues a series of StateDB operations to a selected storage system validating the state after each transaction.
+
+## Aida-VM-SDb ethereum-test Command
+Runs the ethereum state tests.
+
+```
+./build/aida-vm-sdb ethereum-test --db-tmp /path/to/own/tmp/dir --vm-impl <geth, lfvm> --db-impl  <geth, carmen> <pathToEthereumStateTests>
+```
+
+## Aida-VM-SDb tx-generator Command
+Runs generated transactions using the [Norma](https://github.com/0xsoniclabs/norma) tx-generator.
+
+```
+./build/aida-vm-sdb ethereum-test --db-tmp /path/to/own/tmp/dir --vm-impl <geth, lfvm> --db-impl  <geth, carmen> <pathToEthereumStateTests>
+```
+
 
 ### Options
 ```
