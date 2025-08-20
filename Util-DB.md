@@ -92,9 +92,27 @@ Creates a custom copy of specifict of given aida-db.
 
 | command           | description                                                                    |
 |-------------------|--------------------------------------------------------------------------------|
-| generate-db-hash  | Generates new db-hash. Note that this will overwrite the current AidaDb hash.  |                                       
+| db-hash           | Generates new db-hash. Note that this will overwrite the current AidaDb hash.  |                                       
 | deleted-accounts  | Executes full state transitions and record suicided accounts                   |
 | ethereum-genesis  | Extracts WorldState from ethereum genesis json into first updateset            |
+
+### Util-db generate db-hash
+Generates (and saves) MD5 hash of given AidaDb used for validation.
+```
+./build/util-db generate db-hash --aida-db /path/to/cloned/database
+```
+
+### Util-db generate deleted-accounts
+Generates deleted accounts db from given AidaDb
+```
+./build/util-db generate deleted-accounts --aida-db /path/to/cloned/database --deletion-db /path/to/new/deletion/db <blockNumFirst><blockNumLast>
+```
+
+### Util-db generate ethereum-genesis
+Generates update set from given ethereum genesis JSON file.
+```
+./build/util-db generate deleted-accounts --update-db /path/to/new/update/db <pathToEthGenesis>
+```
 
 ## Run util-db info
 ```
@@ -114,6 +132,66 @@ Creates a custom copy of specifict of given aida-db.
 | db-hash           | Prints db-hash (md5) of AidaDb. If this it is not present, it is generated       |
 | dump-substate     | prints content in substates in json format                                       |
 
+### Util-db info del-acc
+Prints deletion info about an account in AidaDb.
+```
+./build/util-db info del-acc --aida-db /path/to/cloned/database <blockNumFirst><blockNumLast>
+```
+
+### Util-db info count
+Prints count of db components of given AidaDb.
+```
+./build/util-db info count --aida-db /path/to/cloned/database --db-components ("all", "substate", "delete", "update", "state-hash", "block-hash", "exception") <blockNumFirst><blockNumLast>
+```
+
+### Util-db info range
+Prints block range of db components of given AidaDb.
+```
+./build/util-db info range --aida-db /path/to/cloned/database --db-components ("all", "substate", "delete", "update", "state-hash", "block-hash", "exception")
+```
+
+### Util-db info state-hash
+Prints state hash of given block.
+```
+./build/util-db info state-hash --aida-db /path/to/cloned/database <blockNum>
+```
+
+### Util-db info block-hash
+Prints block hash of given block.
+```
+./build/util-db info block-hash --aida-db /path/to/cloned/database <blockNum>
+```
+
+### Util-db info exception
+Prints exception of given block.
+```
+./build/util-db info exception --aida-db /path/to/cloned/database <blockNum>
+```
+
+### Util-db info print-table-hash
+Prints hash of given components using decoded objects.
+```
+./build/util-db info print-table-hash --aida-db /path/to/cloned/database --db-components ("all", "substate", "delete", "update", "state-hash", "block-hash", "exception")
+```
+
+### Util-db info print-prefix-hash
+Prints hash of data inside AidaDb for given prefix.
+```
+./build/util-db info print-prefix-hash --aida-db /path/to/cloned/database <prefix>
+```
+
+### Util-db info db-hash
+Prints MD5 hash of AidaDb. If not present, it is generated.
+```
+./build/util-db info db-hash --aida-db /path/to/cloned/database
+```
+
+### Util-db info db-hash
+Prints content of substates within given range in JSON format.
+```
+./build/util-db info db-hash --aida-db /path/to/cloned/database <blockNumFirst> <blockNumLast>
+```
+
 ## Run util-db metadata
 ```
 ./build/util-db metadata command [command options] [arguments...]
@@ -125,139 +203,3 @@ Creates a custom copy of specifict of given aida-db.
 | generate  | Generates new metadata for given chain-id    |
 | insert    | Inserts key/value metadata pair into AidaDb  |
 | remove    | Remove metadata from AidaDb                  |
-
-
-### Run
-To use Util DB, execute the compiled binary with the command and flags for the desired operation.
-
-```shell
-./build/util-db command [command options] [arguments...]
-```
-
-| command  | description                                |
-|----------|--------------------------------------------|
-| autogen  | Autogen generates aida-db periodically     |
-| clone    | Clone can create aida-db copy or subset    |
-| generate | Generates aida-db from given events        |
-| merge    | Merge source databases into aida-db        |
-| stats    | Prints statistics about AidaDb             |
-
-## Stats Command
-Prints statistics about AidaDb.
-The stats command requires one argument: `<blockNunLast>` - the last block of aida-db.
-
-### Available subcommands
-
-| subcommand | description                                                                                                  |
-|------------|--------------------------------------------------------------------------------------------------------------|
-| all        | List of all records in AidaDb                                                                                |
-| del-acc    | Prints info about given deleted account in AidaDb. Requires arguments `<firstBlockNum>` and `<lastBlockNum>` |
-| info       | Prints information about AidaDb                                                                              |
- 
-### All subcommand
-List of all records in AidaDb.
-
-#### Options
-```
-all subcommand:
-    --aida-db   set substate, updateset and deleted accounts directory
-    --log       level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
-```
-
-### DelAcc subcommand
-Prints info about given deleted account in AidaDb.
-
-The DelAcc subcommand requires two arguments:
-    `<blockNumFirst> <blockNumLast>`
-
-`<blockNumFirst>` and `<blockNumLast>` are the first and
-last block of the inclusive range of blocks.
-
-#### Options
-```
-del-acc subcommand:
-    --aida-db   set substate, updateset and deleted accounts directory
-    --account   wanted account
-    --detailed  prints detailed info with how many records is in each prefix
-    --log       level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
-```
-
-## Clone Command
-Creates clone of aida-db for desired block range
-
-### Options
-```
-clone:
-    --aida-db     path to existing AidaDb
-    --target-db   path to a new CloneDb that is going to be created
-    --compact     compact target database
-    --validate    enables validation
-    --log         level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
-```
-
-## AutoGen Command
-Autogen generates aida-db patches and handles second opera for event generation. Generates event file, which is supplied into generate to create aida-db patch.
-
-### Options
-```
-autogen:
-    --aida-db   path where AidaDb is going to be saved
-    --chainid   choose chain id
-    --db        path where OperaDb is going to be saved
-    --compact   compact target database
-    --genesis   path to genesis
-    --db-tmp    sets the temporary directory where to place DB data; uses system default if empty
-    --cache     cache limit
-    --output    output path (where patches are going to get saved)
-    --log       level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
-```
-
-## Generate Command
-The db generate command requires events as an argument: `<events>`
-
-`<events>` are fed into the opera database (either existing or genesis needs to be specified), processing them generates updated aida-db.
-
-### Options
-```
-generate:
-    --aida-db   set substate, updateset and deleted accounts directory
-    --db        path to the database
-    --genesis   does not stop the program when results do not match
-    --keep-db   if set, statedb is not deleted after run
-    --compact   compact target database
-    --db-tmp    sets the temporary directory where to place DB data; uses system default if empty
-    --chainid   choose chain id
-    --cache     cache limit
-    --log       level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
-```
-
-## Merge Command
-Creates target aida-db by merging source databases from arguments: `<db1> [<db2> <db3> ...]`
-
-### Options
-```
-merge:
-    --aida-db           set substate, updateset and deleted accounts directory
-    --delete-source-dbs   delete source databases while merging into one database
-    --compact           compact target database
-    --log               level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
-```
-
-
-## Info Command
-Prints info about target aida-db.
-
-### Available subcommands
-| subcommand | description                                                                                                  |
-|------------|--------------------------------------------------------------------------------------------------------------|
-| metadata   | Prints all AidaDb metadata.                                                                                  |
-| del-acc    | Prints info about given deleted account in AidaDb. Requires arguments `<firstBlockNum>` and `<lastBlockNum>` |
-| count      | Prints count of records                                                                                      |
-| db-hash    | Prints db-hash (md5) inside AidaDb. If this value is not present in metadata it iterates through all of data | 
-| state-hash | Prints state hash for given block number. Requires `<blockNumber>` as an argument                            |
-
-### Options
-```
-info:
-    --aida-db           set substate, updateset and deleted accounts directory
-```
