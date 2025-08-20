@@ -1,20 +1,19 @@
-# Aida RPC ADb
+# Aida RPC
 ## Overview
-**Aida RPC ADby** is a command for testing RPC interface inside StateDB. It tests the correctness of the historic data in StateDB, communication between StateDB and VM and the RPC interface itself.
+**Aida RPC** is a command for testing RPC interface inside StateDB. It tests the correctness of the historic data in StateDB, communication between StateDB and VM and the RPC interface itself.
 
-It replays **RPC requests** into the **StateDB** and compares the result with response in record. Any unmatched results are logged and if not specifically turned off with `--continue-on-failure` flag, it will shut down the replay since any inconsistency in data needs to be investigated immediately.
+It replays **RPC requests** into the **StateDB** and compares the result with response in record.
 
+ShadowDb can be used with RPC - see [ShadowDb documentation](https://github.com/0xsoniclabs/aida/wiki/ShadowDb) for more details
 
-ShadowDb can be used with RPC ADb - see [ShadowDb documentation](https://github.com/Fantom-foundation/Aida/wiki/ShadowDb) for more details
-
-As off right now, these are the supported methods for both `eth` and `ftm` namespaces:
+As off right now, these are the supported methods from the `eth` namespace:
 1. getBalance
 2. getTransactionCount
 3. call
 4. getCode
 5. getStorageAt
 
-![RPC-ADb](https://user-images.githubusercontent.com/84449820/234000908-d1108a9f-0b61-448f-8fb8-9feb4cd13a83.png)
+![RPC](https://user-images.githubusercontent.com/84449820/234000908-d1108a9f-0b61-448f-8fb8-9feb4cd13a83.png)
 
 ## Classification
 TODO
@@ -27,14 +26,14 @@ for the details of installing the language compiler on your system.
 TODO
 
 ## Build
-To build the `aida-rpc-adb` application, run `make aida-rpc-adb`.
+To build the `aida-rpc` application, run `make aida-rpc`.
 
 The build process downloads all the needed modules and libraries, you don't need to install these manually.
-The `aida-rpc-adb` executable application will be created in `/build` folder.
+The `aida-rpc` executable application will be created in `/build` folder.
 
 ## Run
 ```
-./build/aida-rpc-adb --api-recording path/to/api-recording --db-src path/to/statedb/with/archive --substate-db path/to/substate <blockNumFirst> <blockNumLast>
+./build/aida-rpc --api-recording path/to/api-recording --db-src path/to/statedb/with/archive --aida-db /path/to/aida-db <blockNumFirst> <blockNumLast>
 ```
 executes recorded requests into StateDB with block range between **blockNumFirst-blockNumLast** and compares its results with recorded responses. \
 **Requests need to be in block range of given StateDB otherwise they will not be executed.**
@@ -42,6 +41,7 @@ executes recorded requests into StateDB with block range between **blockNumFirst
 ### Options
 ```
 GLOBAL:
+    --aida-db               path to aidaDb
     --api-recording         path to file with recordings
     --shadow-db             enable shadowDb
     --continue-on-failure   does not stop the program when results do not match.
