@@ -1,6 +1,6 @@
 # Aida VM ADb
 ## Overview
-A tool for simulating opera block processing on real world historical data (mainnet/testnet). TODO: extend overview
+Aida-VM-ADb is a tool for simulating the blockchain transaction execution using substate - a smallest fragment of world state to execute/validate a transaction. Transactions are ran through the EVM testing the Virtual Machine and historical StateDB - Archive.
 
 ## Classification
 * System Under Test
@@ -16,8 +16,7 @@ A tool for simulating opera block processing on real world historical data (main
 You need a configured Go language environment to build the CLI application.
 Please check the [Go documentation](https://go.dev)
 for the details of installing the language compiler on your system.
-
-TODO
+You will also need an existing StateDB with Archive.
 
 ## Build
 To build the `aida-vm-adb` application, run `make aida-vm-adb`.
@@ -43,17 +42,20 @@ executes transactions from block `<blockNumFirst>` to `<blockNumLast>` using the
 ### Options
 ```
 GLOBAL:
-   --validate-tx           enables validation after transaction processing (default: false)
-   --workers value         Number of worker threads that execute in parallel (default: 4)
-   --cpu-profile value     enables CPU profiling
-   --chainid value         ChainID for replayer (default: 0)
-   --log value, -l value   Level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO) (default: "info")
-   --db-logging value      sets path to file for db-logging output
-   --track-progress        enables track progress logging (default: false)
-   --no-heartbeat-logging  disables heartbeat logging (default: false)
-   --err-logging value     defines path to error-log-file where any PROCESSING error is recorded
-   --aida-db value         set substate, updateset and deleted accounts directory
-   --db-src value          sets the directory contains source state DB data
-   --shadow-db             use this flag when using an existing ShadowDb (default: false)
-   --vm-impl value         select VM implementation (default: "geth")
+   --workers value, -w value  determines number of workers (default: 4)
+   --cpu-profile value        enables CPU profiling
+   --chainid value            ChainID for replayer (default: 0)
+   --log value, -l value      Level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO) (default: "info")
+   --db-logging value         sets path to file for db-logging output
+   --track-progress           enables track progress logging (default: false)
+   --no-heartbeat-logging     disables heartbeat logging (default: false)
+   --err-logging value        defines path to error-log-file where any PROCESSING error is recorded
+   --aida-db value            set substate, updateset and deleted accounts directory
+   --db-src value             sets the directory contains source state DB data
+   --validate-tx              enables validation after transaction processing (default: false)
+   --validate                 enables all validations (default: false)
+   --shadow-db                use this flag when using an existing ShadowDb (default: false)
+   --vm-impl value            select VM implementation (default: "geth")
+   --evm-impl value           select EVM implementation (default: "opera")
+   --help, -h                 show help
 ```
