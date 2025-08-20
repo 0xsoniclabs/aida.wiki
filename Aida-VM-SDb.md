@@ -22,8 +22,8 @@ Aida-VM-SDb is a tool for simulating the blockchain transaction execution using 
 ## Requirements
 You need a configured Go language environment to build the CLI application.
 Please check the [Go documentation](https://go.dev)
-for the details of installing the language compiler on your system.
-For Substate command, you will also need an existing AidaDb with Substate (and with Update set if priming is used).
+for the details of installing the language compiler on your system.\
+For Substate command, you will also need an existing AidaDb with Substate (and with Update set if priming is used).\
 For ethereum-test command, you will also need [ethereum-test repo](https://github.com/ethereum/tests/tree/08b5fe38c23c3ea4f88af93e10fbf03b715414f7/GeneralStateTests).
 
 TODO
