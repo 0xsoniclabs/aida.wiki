@@ -80,6 +80,36 @@ The `util-db` executable application will be created in `/build` folder.
 | deleted-accounts  | Executes full state transitions and record suicided accounts                   |
 | ethereum-genesis  | Extracts WorldState from ethereum genesis json into first updateset            |
 
+## Run util-db info
+```
+./build/util-db info command [command options] [arguments...]
+```
+
+| command           | description                                                                      |
+|-------------------|----------------------------------------------------------------------------------|
+| del-acc           | Prints deletion info about an account in AidaDb.                                 |
+| count             | Count records in AidaDb.                                                         |
+| range             | Generates transactions for specified block range and executes them over StateDb  |
+| state-hash        | Prints block hash for given block number                                         |
+| block-hash        | Prints state hash for given block number                                         |
+| exception         | Prints exceptions for given block number                                         | 
+| print-table-hash  | Calculates hash of AidaDb table data                                             |
+| print-prefix-hash | Prints hash of data inside AidaDb for given prefix                               |
+| db-hash           | Prints db-hash (md5) of AidaDb. If this it is not present, it is generated       |
+| dump-substate     | prints content in substates in json format                                       |
+
+## Run util-db metadata
+```
+./build/util-db metadata command [command options] [arguments...]
+```
+
+| command   | description                                  |
+|-----------|----------------------------------------------|
+| print     | Prints metadata of given AidaDb              |
+| generate  | Generates new metadata for given chain-id    |
+| insert    | Inserts key/value metadata pair into AidaDb  |
+| remove    | Remove metadata from AidaDb                  |
+
 
 ### Run
 To use Util DB, execute the compiled binary with the command and flags for the desired operation.
