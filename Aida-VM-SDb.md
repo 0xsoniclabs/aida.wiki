@@ -1,6 +1,6 @@
 # Aida VM SDb
 ## Overview
-A tool for simulating state transition with an experimental StateDB and/or virtual machine. TODO: extend overview
+Aida-VM-SDb is a tool for simulating the blockchain transaction execution using substate - a smallest fragment of world state to execute/validate a transaction. Transactions are ran through the EVM testing the Virtual Machine and StateDB.
 
 ![VM-SDb](https://github.com/Fantom-foundation/Aida/assets/40288710/93ca0824-f2cf-4743-ab88-9f72c38f42e8)
 
@@ -41,7 +41,7 @@ The `aida-vm-sdb` executable application will be created in `/build` folder.
 ### Validation run
 Executes full state transitions and check output consistency.
 ```
-./build/aida-vm-sdb --aida-db path/to/aida-db --db-tmp path/to/newly/created/statedb --vm-impl <geth, lfvm> --validate-tx --db-impl  <geth, carmen> <blockNumFirst> <blockNumLast>
+./build/aida-vm-sdb --aida-db path/to/aida-db --db-tmp /path/to/own/tmp/dir --vm-impl <geth, lfvm> --validate-tx --db-impl  <geth, carmen> <blockNumFirst> <blockNumLast>
 ```
 This command performs block processing of the specified block range (inclusive). The initial StateDB is primed using substate from `--aida-db`. During block processing, a transaction calls a virtual machine which issues a series of StateDB operations to a selected storage system validating the state after each transaction.
 
