@@ -2,7 +2,7 @@
 ## Overview
 Aida-VM-SDb is a tool for simulating the blockchain transaction execution using substate - a smallest fragment of world state to execute/validate a transaction. Transactions are ran through the EVM testing the Virtual Machine and StateDB.
 
-<img width="1067" height="437" alt="241734090-93ca0824-f2cf-4743-ab88-9f72c38f42e8" src="https://github.com/user-attachments/assets/2f2cd520-701d-4a0a-9693-915815a42658" />
+<img width="855" height="320" alt="241734090-93ca0824-f2cf-4743-ab88-9f72c38f42e8" src="https://github.com/user-attachments/assets/2f2cd520-701d-4a0a-9693-915815a42658" />
 
 
 ## Classification
