@@ -16,14 +16,22 @@ As off right now, these are the supported methods from the `eth` namespace:
 ![RPC](https://user-images.githubusercontent.com/84449820/234000908-d1108a9f-0b61-448f-8fb8-9feb4cd13a83.png)
 
 ## Classification
-TODO
+* System Under Test
+    * VM and Archive
+* Configurable Functional Tests
+    * Check results of StateDB RPC requests
+* Non-Functional Tests
+    * Memory-Consumption
+    * Disk-Space
+    * Runtime of operations
+* Data set (offline)
+    * Mainnet
 
 ## Requirements
 You need a configured Go language environment to build the CLI application.
 Please check the [Go documentation](https://go.dev)
 for the details of installing the language compiler on your system.
-
-TODO
+You will also need a RPC Recording file.
 
 ## Build
 To build the `aida-rpc` application, run `make aida-rpc`.
