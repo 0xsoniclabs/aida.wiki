@@ -65,6 +65,8 @@ Runs the ethereum state tests.
 ./build/aida-vm-sdb ethereum-test --db-tmp /path/to/own/tmp/dir --vm-impl <geth, lfvm> --db-impl  <geth, carmen> <pathToEthereumStateTests>
 ```
 
+<img width="890" height="400" alt="Screenshot 2025-08-20 at 13 12 32" src="https://github.com/user-attachments/assets/c25f8b0e-65b7-4b8e-9d4b-57a8ad23dbe7" />
+
 ## Aida-VM-SDb tx-generator Command
 Runs generated transactions using the [Norma](https://github.com/0xsoniclabs/norma) tx-generator.
 
