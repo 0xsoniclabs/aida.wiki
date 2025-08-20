@@ -53,10 +53,26 @@ The `util-db` executable application will be created in `/build` folder.
 | db           | Clone db creates aida-db subset                                             |
 | patch        | Create AidaDb patch                                                         |
 | custom       | clone custom creates a copy of AidaDb components from specified range       |
-| compare-log  | Compares storage debug log between record and replay                        |
 
+### Util-db clone db
+Creates a new standalone subset of given aida-db or patch.
+```
+./build/util-db clone db --aida-db /path/to/cloned/database --target-db /path/to/new/database --validate --compact <blockNumFirst><blockNumLast>
+```
 
-## Run util-db update
+### Util-db clone patch
+Creates a patch of given aida-db.
+```
+./build/util-db clone patch --aida-db /path/to/cloned/database --target-db /path/to/new/database --validate --compact <blockNumFirst><blockNumLast>
+```
+
+### Util-db clone custom
+Creates a custom copy of specifict of given aida-db.
+```
+./build/util-db clone custom --db-components ("all", "substate", "delete", "update", "state-hash", "block-hash", "exception") --aida-db /path/to/cloned/database --target-db /path/to/new/database --validate --compact <blockNumFirst><blockNumLast>
+```
+
+## Util-db update
 ```
 ./build/util-db update command [command options] [arguments...]
 ```
