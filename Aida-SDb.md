@@ -69,7 +69,7 @@ Captures and records StateDB operations while processing blocks
 <img width="1224" height="513" alt="240543649-f8d01a54-ff1f-4c4a-a4ad-92b4daaa8a0f" src="https://github.com/user-attachments/assets/d3dccff1-0d40-4d33-8ef6-8a9970db245a" />
 
 
-simulates transaction execution from block `<blockNumFirst>` to (and including) block `<blockNumLast>` using [substate](https://github.com/Fantom-foundation/Substate). Storage operations executed during transaction processing are recorded into a compressed file format.
+This command simulates transaction execution from block `<blockNumFirst>` to (and including) block `<blockNumLast>` using [substate](https://github.com/Fantom-foundation/Substate). Storage operations executed during transaction processing are recorded into a compressed file format.
 
 ### Options
 ```
@@ -98,7 +98,7 @@ Executes storage trace
 <img width="1344" height="483" alt="240543900-bd922eb5-c8cb-4beb-8506-4cc0263a0882" src="https://github.com/user-attachments/assets/68f246df-5f36-4421-94b0-64644aa0dfc4" />
 
 
-reads the recorded traces and re-executes state operations from block `<blockNumFirst>` to `<blockNumLast>`. The tool initializes stateDB with accounts in the world state from option `--aida-db`. The storage operations are executed and update the stateDB sequentially in the order they were recorded.
+This command reads the recorded traces and re-executes state operations from block `<blockNumFirst>` to `<blockNumLast>`. The tool initializes stateDB with accounts in the world state from option `--aida-db`. The storage operations are executed and update the stateDB sequentially in the order they were recorded.
 
 ### Options
 ```
@@ -143,7 +143,7 @@ Executes storage trace using substates
 ```
 ./build/aida-sdb replay-substate --aida-db /path/to/aida-db --trace-file /path/to/trace_file <blockNumFirst> <blockNumLast>
 ```
-reads the recorded traces and re-executes state operations from block `<blockNumFirst>` to `<blockNumLast>`. The storage operations are executed sequentially in the order they were recorded. The tool iterates through substates to construct a partial stateDB such that the replayed storage operations can simulate read/write with actual data.
+This command reads the recorded traces and re-executes state operations from block `<blockNumFirst>` to `<blockNumLast>`. The storage operations are executed sequentially in the order they were recorded. The tool iterates through substates to construct a partial stateDB such that the replayed storage operations can simulate read/write with actual data.
 
 ### Options
 ```
