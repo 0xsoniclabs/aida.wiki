@@ -1,6 +1,6 @@
 Aida is a testing infrastructure for Sonic's blockchain. The main purpose of Aida is to provide a testing fixture for new block-processing components such as StateDB databases and virtual machines. A StateDB database contains balances, nonce, code, and storage key-value pairs of accounts; a virtual machine can process smart contracts. In general, the block-processing of a blockchain evolves the state from one block/transaction to the next. This state transition is highly complex, and the idea of Aida is to provide testing tools so that it can be selected to test StateDB databases and virtual machines in isolation. Making the StateDB/Virtual Machine the System Under Test (SUT) permits wider coverage and more targeted tests rather than performing integration tests/systems tests with the client, which contains block processing. 
 
-<img width="1476" height="550" alt="241163422-0b3a2fb0-ad28-4dd3-ba53-2bedea69f56a" src="https://github.com/user-attachments/assets/e224af74-fb4c-4719-8d6d-65991c4cb979" />
+<img width="1476" height="500" alt="241163422-0b3a2fb0-ad28-4dd3-ba53-2bedea69f56a" src="https://github.com/user-attachments/assets/e224af74-fb4c-4719-8d6d-65991c4cb979" />
 
 
 The testing is performed with various tools and data sets. In the centre of testing is the SubstateDB, which contains 
