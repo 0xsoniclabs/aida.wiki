@@ -43,6 +43,28 @@ The `util-db` executable application will be created in `/build` folder.
 | generate  | Generates various data                                      |
 | priming   | Performs priming of the specified database                  |
 
+## Util-db update
+```
+./build/util-db update command [command options] [arguments...]
+```
+
+| command      | description                                                                    |
+|--------------|--------------------------------------------------------------------------------|
+| db           | Download AidaDb patches either creating new database or updating existing one  |                                       
+| hashes       | Download and stores block and state hashes into TargetDb for given range       |
+
+### Util-db update db
+Downloads a fresh aida-db or updates existing one.
+```
+./build/util-db update db --chainid (which aida-db to download) --aida-db /path/to/aida-db (empty or existing) --validate --compact 
+```
+
+### Util-db update db
+Downloads and stores block and state root hashes into given aida-db.
+```
+./build/util-db update hashes --aida-db /path/to/existing/aida-db 
+```
+
 ## Run util-db clone
 ```
 ./build/util-db clone command [command options] [arguments...]
@@ -70,21 +92,8 @@ Creates a patch of given aida-db.
 Creates a custom copy of specifict of given aida-db.
 ```
 ./build/util-db clone custom --db-components ("all", "substate", "delete", "update", "state-hash", "block-hash", "exception") --aida-db /path/to/cloned/database --target-db /path/to/new/database --validate --compact <blockNumFirst><blockNumLast>
+
 ```
-
-## Util-db update
-```
-./build/util-db update command [command options] [arguments...]
-```
-
-
-| command      | description                                                                    |
-|--------------|--------------------------------------------------------------------------------|
-| db           | Download AidaDb patches either creating new database or updating existing one  |                                       
-| hashes       | Download and stores block and state hashes into TargetDb for given range       |
-| custom       | clone custom creates a copy of AidaDb components from specified range          |
-| compare-log  | Compares storage debug log between record and replay                           |
-
 ## Run util-db generate
 ```
 ./build/util-db generate command [command options] [arguments...]
@@ -99,13 +108,13 @@ Creates a custom copy of specifict of given aida-db.
 ### Util-db generate db-hash
 Generates (and saves) MD5 hash of given AidaDb used for validation.
 ```
-./build/util-db generate db-hash --aida-db /path/to/cloned/database
+./build/util-db generate db-hash --aida-db /path/to/aida/db
 ```
 
 ### Util-db generate deleted-accounts
 Generates deleted accounts db from given AidaDb
 ```
-./build/util-db generate deleted-accounts --aida-db /path/to/cloned/database --deletion-db /path/to/new/deletion/db <blockNumFirst><blockNumLast>
+./build/util-db generate deleted-accounts --aida-db /path/to/aida/db --deletion-db /path/to/new/deletion/db <blockNumFirst><blockNumLast>
 ```
 
 ### Util-db generate ethereum-genesis
@@ -135,61 +144,61 @@ Generates update set from given ethereum genesis JSON file.
 ### Util-db info del-acc
 Prints deletion info about an account in AidaDb.
 ```
-./build/util-db info del-acc --aida-db /path/to/cloned/database <blockNumFirst><blockNumLast>
+./build/util-db info del-acc --aida-db /path/to/aida/db <blockNumFirst><blockNumLast>
 ```
 
 ### Util-db info count
 Prints count of db components of given AidaDb.
 ```
-./build/util-db info count --aida-db /path/to/cloned/database --db-components ("all", "substate", "delete", "update", "state-hash", "block-hash", "exception") <blockNumFirst><blockNumLast>
+./build/util-db info count --aida-db /path/to/aida/db --db-components ("all", "substate", "delete", "update", "state-hash", "block-hash", "exception") <blockNumFirst><blockNumLast>
 ```
 
 ### Util-db info range
 Prints block range of db components of given AidaDb.
 ```
-./build/util-db info range --aida-db /path/to/cloned/database --db-components ("all", "substate", "delete", "update", "state-hash", "block-hash", "exception")
+./build/util-db info range --aida-db /path/to/aida/db --db-components ("all", "substate", "delete", "update", "state-hash", "block-hash", "exception")
 ```
 
 ### Util-db info state-hash
 Prints state hash of given block.
 ```
-./build/util-db info state-hash --aida-db /path/to/cloned/database <blockNum>
+./build/util-db info state-hash --aida-db /path/to/aida/db <blockNum>
 ```
 
 ### Util-db info block-hash
 Prints block hash of given block.
 ```
-./build/util-db info block-hash --aida-db /path/to/cloned/database <blockNum>
+./build/util-db info block-hash --aida-db /path/to/aida/db <blockNum>
 ```
 
 ### Util-db info exception
 Prints exception of given block.
 ```
-./build/util-db info exception --aida-db /path/to/cloned/database <blockNum>
+./build/util-db info exception --aida-db /path/to/aida/db <blockNum>
 ```
 
 ### Util-db info print-table-hash
 Prints hash of given components using decoded objects.
 ```
-./build/util-db info print-table-hash --aida-db /path/to/cloned/database --db-components ("all", "substate", "delete", "update", "state-hash", "block-hash", "exception")
+./build/util-db info print-table-hash --aida-db /path/to/aida/db --db-components ("all", "substate", "delete", "update", "state-hash", "block-hash", "exception")
 ```
 
 ### Util-db info print-prefix-hash
 Prints hash of data inside AidaDb for given prefix.
 ```
-./build/util-db info print-prefix-hash --aida-db /path/to/cloned/database <prefix>
+./build/util-db info print-prefix-hash --aida-db /path/to/aida/db <prefix>
 ```
 
 ### Util-db info db-hash
 Prints MD5 hash of AidaDb. If not present, it is generated.
 ```
-./build/util-db info db-hash --aida-db /path/to/cloned/database
+./build/util-db info db-hash --aida-db /path/to/aida/db
 ```
 
 ### Util-db info db-hash
 Prints content of substates within given range in JSON format.
 ```
-./build/util-db info db-hash --aida-db /path/to/cloned/database <blockNumFirst> <blockNumLast>
+./build/util-db info db-hash --aida-db /path/to/aida/db <blockNumFirst> <blockNumLast>
 ```
 
 ## Run util-db metadata
@@ -203,3 +212,45 @@ Prints content of substates within given range in JSON format.
 | generate  | Generates new metadata for given chain-id    |
 | insert    | Inserts key/value metadata pair into AidaDb  |
 | remove    | Remove metadata from AidaDb                  |
+
+### Util-db metadata print
+Prints metadata of given AidaDb
+```
+./build/util-db metadata print --aida-db /path/to/aida/db
+```
+
+### Util-db metadata generate
+Generates metadata for given AidaDb.
+```
+./build/util-db metadata generate --aida-db /path/to/aida/db
+```
+
+### Util-db metadata insert
+Inserts new metadata pair into given AidaDb.
+```
+./build/util-db metadata insert --aida-db /path/to/aida/db <key><value>
+```
+
+### Util-db metadata remove
+Removes metadata from given AidaDb.
+```
+./build/util-db metadata remove --aida-db /path/to/aida/db
+```
+
+## Util-db compact
+Compacts a given database.
+```
+./build/util-db compact --target-db /path/to/database
+```
+
+## Util-db validate
+Validates a given AidaDb.
+```
+./build/util-db validate --aida-db /path/to/aida/db
+```
+
+## Util-db priming
+Primes database to given block.
+```
+./build/util-db priming --aida-db /path/to/aida/db <blockNum> --db-impl  <geth, carmen>
+```
