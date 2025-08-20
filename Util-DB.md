@@ -43,7 +43,7 @@ The `util-db` executable application will be created in `/build` folder.
 | generate  | Generates various data                                      |
 | priming   | Performs priming of the specified database                  |
 
-## Util-db update
+## Run Util-db update
 ```
 ./build/util-db update command [command options] [arguments...]
 ```
@@ -65,7 +65,7 @@ Downloads and stores block and state root hashes into given aida-db.
 ./build/util-db update hashes --aida-db /path/to/existing/aida-db 
 ```
 
-## Run util-db clone
+## Run Util-db clone
 ```
 ./build/util-db clone command [command options] [arguments...]
 ```
@@ -94,7 +94,7 @@ Creates a custom copy of specifict of given aida-db.
 ./build/util-db clone custom --db-components ("all", "substate", "delete", "update", "state-hash", "block-hash", "exception") --aida-db /path/to/cloned/database --target-db /path/to/new/database --validate --compact <blockNumFirst><blockNumLast>
 
 ```
-## Run util-db generate
+## Run Util-db generate
 ```
 ./build/util-db generate command [command options] [arguments...]
 ```
@@ -123,7 +123,7 @@ Generates update set from given ethereum genesis JSON file.
 ./build/util-db generate deleted-accounts --update-db /path/to/new/update/db <pathToEthGenesis>
 ```
 
-## Run util-db info
+## Run Util-db info
 ```
 ./build/util-db info command [command options] [arguments...]
 ```
@@ -201,7 +201,7 @@ Prints content of substates within given range in JSON format.
 ./build/util-db info db-hash --aida-db /path/to/aida/db <blockNumFirst> <blockNumLast>
 ```
 
-## Run util-db metadata
+## Run Util-db metadata
 ```
 ./build/util-db metadata command [command options] [arguments...]
 ```
@@ -237,19 +237,19 @@ Removes metadata from given AidaDb.
 ./build/util-db metadata remove --aida-db /path/to/aida/db
 ```
 
-## Util-db compact
+## Run Util-db compact
 Compacts a given database.
 ```
 ./build/util-db compact --target-db /path/to/database
 ```
 
-## Util-db validate
+## Run Util-db validate
 Validates a given AidaDb.
 ```
 ./build/util-db validate --aida-db /path/to/aida/db
 ```
 
-## Util-db priming
+## Run Util-db priming
 Primes database to given block.
 ```
 ./build/util-db priming --aida-db /path/to/aida/db <blockNum> --db-impl  <geth, carmen>
