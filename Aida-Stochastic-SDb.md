@@ -1,192 +1,145 @@
 # Aida Stochastic SDb
+
 ## Overview
-This is a stochastic tool for producing random workloads using Markovian Processes for 
- 1. fuzzing to increase the test coverage, find unexpected behaviour and bugs, and
- 2. testing runtime/space behaviour for future workloads.
+`aida-stochastic-sdb` runs stochastic workloads against the StateDB. The CLI bundles four tools:
 
-The stochastic tool uses a random generator, parameterised distributions, and Markovian processes to mimic real-world test data. For fuzzing, a uniform Markovian process and simple parameters are used. For projecting future runtime/space behaviour, the Markovian process and parameters are learnt from historical data. 
+- `generate` builds a synthetic stats model with uniform parameters.
+- `record` collects stats from historical blocks by replaying recorded substates.
+- `replay` runs a Markov-chain driven workload against a chosen StateDB implementation.
+- `visualize` serves the collected stats through a local web UI for inspection.
 
-The workflow of the stochastic tool is shown below:
-![stochastic diagram](https://github.com/Fantom-foundation/Aida/assets/40288710/1b980c8e-84a0-4b0e-95a0-f7a9f63cab26)
+Each command operates on a shared JSON structure (produced by `generate`/`record`) that contains operation frequencies, Markov transitions, and empirical distributions for arguments such as contracts, storage keys, values, and snapshots. `replay` consumes this file to drive state operations, and `visualize` reads the same data for plotting.
 
-We have two ways to produce an events file depending on the use case. If we would like to use the stochastic tool for fuzzing, 
-we generate an events file via the `Uniform Generate` tool; otherwise, we record an events file from historical data of the blockchain using the `Record` tool. The statistics of the events file can be visualised in the `Visualizer` tool. For
-running the `Replay` tool, the events file is to be converted to a simulation file using the `Estimator` tool.
+### Workflow
 
-## Classification
-* System Under Test
-    * StateDB
-* Configurable Functional Tests
-    * Check results of StateDB operations with a reference implementation
-* Non-Functional Tests
-    * Memory-Consumption
-    * Disk-Space
-    * Runtime of operations
-* Data set
-    * Synthetic
+<img width="1620" height="640" alt="Flowcharts" src="https://github.com/user-attachments/assets/ad96f24f-4ff5-4d82-b02a-61503a80c87a" />
 
-## Requirements
-You need a configured Go language environment to build the CLI application.
-Please check the [Go documentation](https://go.dev)
-for the details of installing the language compiler on your system.
+Two inputs flow into the shared `stats.json` artifact:
 
-## Build
-To build the `aida-stochastic-sdb` application, run `make aida-stochastic-sdb`.
+- The **Record** branch ingests archived substates, streams them through the live executor, and captures actual access frequencies, transition probabilities, and argument distributions. Use this path when you want your workload to mirror historical chain behaviour.
+- The **Generate** branch starts from pure configuration defaults, sampling uniformly to bootstrap a synthetic model. This is useful for quick fuzzing or when you do not yet have real chain data available.
 
-The build process downloads all the needed modules and libraries, you don't need to install these manually.
-The `aida-stochastic-sdb` executable application will be created in `/build` folder.
+Regardless of origin, the consolidated `stats.json` powers the **Replay** command, which reproduces the state access patterns against any supported StateDB implementation (and optionally a shadow DB for validation).
 
-### Run
-To use Aida Stochastic, execute the compiled binary with the command and flags for the desired operation.
+## Building the CLI
 
-```shell
-./build/aida-stochastic-sdb command [command options] [arguments...]
+You need a Go toolchain (Go 1.22+) in `PATH`.
+
+```bash
+make aida-stochastic-sdb
 ```
 
-| command    | description                                                                        |
-|------------|------------------------------------------------------------------------------------|
-| estimate   | Estimates parameters of access distributions and produces a simulation file        |
-| generate   | Generate uniform events file                                                       |
-| record     | Record StateDB events while processing blocks                                      |
-| replay     | Simulates StateDB operations using a random generator with realistic distributions |
-| visualize  | Produces a graphical view of the estimated parameters for various distributions    |
+The build creates `./build/aida-stochastic-sdb` with all dependencies vendored automatically.
 
-## Generate Command
-The generate command produces uniform/simple statistics, and an events file is written.
+## Command Reference
 
-The following command
+### Generate
+Uniform model bootstrap.
 
-```
-./build/aida-stochastic-sdb generate                        # generate a uniform/simple events file
+```bash
+./build/aida-stochastic-sdb generate [flags]
 ```
 
-produces an events.json file with uniform parameters.
+- Produces `stats.json` (override with `--output`).
+- Uses the distribution defaults defined in `stochastic/generate.go`.
 
-### Options
-```
-replay:
-    --block-length          defines the number of transactions per block (default: 10)
-    --sync-period           defines the number of blocks per sync-period (default: 300)
-    --transaction-length    determines the length of a transaction indirectly (default: 10)
-    --num-contracts         number of contracts to create (default: 1_000)
-    --num-keys              number of keys to generate (default: 1_000)
-    --num-values            number of values to generate (default: 1_000)
-    --snapshot-depth        depth of snapshot history (default: 100)
-```
+The generated file contains the stochastic matrix and empirical CDFs needed by `replay`.
 
-## Record Command
-Recorder collects events while running the block processor on historical data. As a result 
-an events file is produced that can be converted to a simulation file by the estimator
-command.  
+#### Flags
+- `--log`, `-l`: Set the logging verbosity (`critical`, `error`, `warning`, `notice`, `info`, `debug`). Default: `info`.
+- `--output`: Path where the generated stats file is written. Falls back to `./stats.json` when omitted.
+- `--block-length`: Number of transactions per synthetic block. Default: `10`.
+- `--sync-period`: Number of blocks per sync period in the generated workload. Default: `300`.
+- `--transaction-length`: Controls the average number of operations inside a synthetic transaction. Default: `10`.
+- `--num-contracts`: Size of the contract address pool sampled by the generator. Default: `1000`.
+- `--num-keys`: Number of storage keys included in the generated distributions. Default: `1000`.
+- `--num-values`: Number of storage values included in the generated distributions. Default: `1000`.
+- `--snapshot-depth`: Depth of the snapshot history maintained while generating workloads. Default: `100`.
 
-```
-./build/aida-stochastic-sdb record <blockNumFirst> <blockNumLast>
-```
+### Record
+Extract stats from historical blocks.
 
-The stochastic record command requires two arguments: `<blockNumFirst> <blockNumLast>`
-
-`<blockNumFirst>` and `<blockNumLast>` are the first and
-last block for recording events.
-
-### Options
-```
-record:
-    --aida-db            set substate, updateset and deleted accounts directory
-    --cpu-profile        enables CPU profiling
-    --quiet              disable progress report (default: false)
-    --sync-period        defines the number of blocks per sync-period (default: 300)
-    --chainid            ChainID for replayer (default: 250)
-    --output             output path
-    --workers            number of worker threads that execute in parallel (default: 4)
-    --substate-db        data directory for substate recorder/replayer
+```bash
+./build/aida-stochastic-sdb record <firstBlock> <lastBlock> [flags]
 ```
 
-## Estimate Command
-The estimate command produces a simulation file from an events file. The estimator 
-calculates the parameters of distributions based on the statistics found in the events file.
-The stochastic estimator command requires one argument: `<events.json>`
+- Streams substates from `--aida-db` using the live DB executor.
+- Wraps the StateDB with a stochastic proxy to count operations and build distributions (`stochastic/record.go`).
+- Writes `stats.json` by default; override with `--output`.
 
-`<events.json>` is the event file produced by the stochastic recorder.
+#### Flags
+- `--cpu-profile`: Write a Go CPU profile to the provided path while recording.
+- `--sync-period`: Number of blocks per sync period used for aggregation. Default: `300`.
+- `--output`: Destination file for collected stats. Defaults to `./stats.json` when not set.
+- `--workers`, `-w`: Number of parallel substate readers. Default: `4`.
+- `--chainid`: Chain ID inserted into the replay configuration stored in the stats file.
+- `--aida-db`: Path to the Aida substate/update/delete database. Required.
+- `--cache`: Cache size limit (in MiB) for StateDB or priming. Default: `8192`.
 
-## Replay Command
-Replay performs random walk / does sampling for executing StateDB operations. It requires 
-a simulation file for its execution. 
+### Replay
+Run the stochastic workload against a StateDB.
 
-```
-./build/aida-stochastic-sdb replay <block#> <simulation.json>
-```
-
-The stochastic replay command requires two arguments: `<simulationLength> <simulation.json>`
-
-`<simulationLength>` determines the number of blocks
-`<simulation.json>` contains the simulation parameters produced by the stochastic estimator.
-
-### Options
-```
-replay:
-    --aida-db               set substate, updateset and deleted accounts directory
-    --carmen-schema         select the DB schema used by Carmen's current state DB (default: 0)
-    --continue-on-failure   continue execute after validation failure detected (default: false)
-    --cpu-profile           enables CPU profiling
-    --debug-from            sets the first block to print trace debug (default: 0)
-    --quiet                 disable progress report (default: false)
-    --memory-breakdown      enables printing of memory usage breakdown (default: false)
-    --random-seed           set random seed (default: -1)
-    --db-impl               select state DB implementation (default: "geth")
-    --db-variant            select a state DB variant
-    --db-tmp                sets the temporary directory where to place state DB data; uses system default if empty
-    --db-logging            enable logging of all DB operations (default: false)
-    --trace                 enable tracing
-    --trace-debug           enable debug output for tracing
-    --trace-file            set storage trace's output directory
-    --shadow-db             use this flag when using an existing ShadowDb
-    --db-shadow-impl        select state DB implementation to shadow the prime DB implementation
-    --db-shadow-variant     select a state DB variant to shadow the prime DB implementation
-    --balance-range         sets the balance range of the stochastic simulation
-    --nonce-range           sets nonce range for stochastic simulation
-    --log                   level of the logging of the app action ("critical", "error", "warning", "notice", "info", "debug"; default: INFO)
+```bash
+./build/aida-stochastic-sdb replay <blocks> <stats.json> [flags]
 ```
 
-## Visualize Command
-Visualize collected events and estimation parameters. Uses web-browser for visualization.
+- `<blocks>` controls the number of simulated blocks.
+- Instantiates the selected StateDB (`geth` by default, `--db-impl`, `--db-variant`).
+- Replays operations sampled from the Markov chain and empirical argument distributions.
+- Supports tracing (`--trace`, `--trace-file`, `--trace-debug`), profiling (`--cpu-profile`), memory reporting (`--memory-breakdown`), and validation through shadow DB flags.
+- RNG behaviour is reproducible with `--random-seed`; adjust argument ranges with `--balance-range` and `--nonce-range`.
 
-On http://localhost:PORT displays:
-* Counting/queuing statistics
-* Stationary distributions
-* Markov chains
-* Etc.
+Replay keeps temporary state under a scratch directory (override with `--db-tmp`) and removes it when finished.
 
+#### Flags
+- `--balance-range`: Upper bound for randomly sampled account balances. Default: `1000000`.
+- `--carmen-schema`: Carmen StateDB schema identifier to use when `--db-impl` targets Carmen. Default: `5`.
+- `--continue-on-failure`: Keep running even when replay validation detects mismatches.
+- `--cpu-profile`: Write a Go CPU profile to the supplied path while replaying.
+- `--debug-from`: Emit trace-debug output starting from the given block number. Default: `0`.
+- `--memory-breakdown`: Print a per-component memory usage summary after the run (if supported by the DB).
+- `--nonce-range`: Upper bound for random nonce sampling. Default: `1000000`.
+- `--random-seed`: Seed for the pseudo-random generator (`-1` picks a fresh seed). Default: `-1`.
+- `--db-impl`: Choose the primary StateDB implementation (`geth`, `carmen`, etc.). Default: `geth`.
+- `--db-variant`: Optional variant tag passed to the selected StateDB implementation.
+- `--db-tmp`: Directory used as scratch space for StateDB data; system temp dir if empty.
+- `--db-logging`: File path that receives low-level DB logging output.
+- `--trace-file`: Directory where tracing artifacts are stored. Default: `./`.
+- `--trace-debug`: Enable verbose debug messages when tracing is active.
+- `--trace`: Turn on storage tracing and record operations.
+- `--db-shadow-impl`: StateDB implementation to run as a shadow for validation comparisons.
+- `--db-shadow-variant`: Variant tag used by the shadow StateDB implementation.
+- `--log`, `-l`: Logging verbosity for the replay run (`critical` … `debug`). Default: `info`.
+
+### Visualize
+Launch a local dashboard for the stats file.
+
+```bash
+./build/aida-stochastic-sdb visualize <stats.json> [--port PORT]
 ```
-./build/aida-stochastic-sdb record <blockNumFirst> <blockNumLast>
-./build/aida-stochastic-sdb visualize events.json
+
+- Reads the same JSON file emitted by `generate`/`record`.
+- Serves an HTTP UI at `http://localhost:PORT` (default `8080`) showing operation frequencies, queuing/counting stats, Markov chains, etc.
+- Stop via `Ctrl+C`.
+
+#### Flags
+- `--port`, `-v`: HTTP port for the visualization UI. Default: `8080`.
+
+## Typical Workflows
+
+### Uniform fuzzing
+```bash
+./build/aida-stochastic-sdb generate --output stats.json
+./build/aida-stochastic-sdb replay 100 stats.json --random-seed 42
 ```
 
-The stochastic visualize command requires one argument: `<events.json>`
-
-`<events.json>` is the event file produced by the stochastic recorder.`
-
-### Options
-```
-visualize:
-    --port  enable visualization on `PORT` (default: 8080)
+### Replay historical behaviour
+```bash
+./build/aida-stochastic-sdb record 17700000 17700999 --aida-db /data/aida --output stats.json
+./build/aida-stochastic-sdb replay 100 stats.json --db-impl geth --balance-range 200000
 ```
 
-# Use Cases
-
-## Fuzzing 
-
-The following sequence of commands would run the fuzzing for `<block#>` blocks:
-```
-./build/aida-stochastic-sdb generate                        # generate a uniform/simple events file
-./build/aida-stochastic-sdb estimate events.json            # generate a simulation file
-./build/aida-stochastic-sdb replay <block#> simulation.json # run simulation for <block#> blocks
-```
-
-### Simulating historical data
-
-The following sequence of commands would run the fuzzing for `<block#>` blocks:
-```
-./build/aida-stochastic-sdb record <begin> <end>            # record historical between <begin> and <end> block range and write events file
-./build/aida-stochastic-sdb estimate events.json            # generate a simulation file
-./build/aida-stochastic-sdb replay <block#> simulation.json # run simulation for <block#> blocks
+### Inspect stats interactively
+```bash
+./build/aida-stochastic-sdb visualize stats.json --port 8081
 ```
