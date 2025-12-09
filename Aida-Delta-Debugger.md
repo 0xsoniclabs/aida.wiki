@@ -30,7 +30,7 @@ The first step in delta debugging is to obtain a Delta Log. This is a text file 
     <simulation-length> <stats.json>
 ```
 
-![capturing-the-trace](https://github.com/user-attachments/assets/b51050b3-0f9d-410e-8679-449b41c8c9b7)
+<img src="https://github.com/user-attachments/assets/179d3f5e-1775-431e-8947-cb46451b8f38" />
 
 ## Running the Delta Debugger
 
@@ -49,7 +49,7 @@ Once you have the trace file, you can use the `aida-delta-debugger` tool to mini
 - `--output`: Path where the minimised trace will be saved
 - `--db-impl`: Must match the DB implementation used when the error was recorded
 
-![minimising-the-trace](https://github.com/user-attachments/assets/b804be9c-5ebf-477e-8100-75f88c6a18a9)
+<img src="https://github.com/user-attachments/assets/36767f84-320d-49f8-a471-9f3d56cf380b" />
 
 ## Reduction Strategies 
 
